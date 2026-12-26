@@ -1,0 +1,93 @@
+# Four anchors and five-part Borsuk partitions at large circumradius in four dimensions
+
+Siyuan Li
+
+For a bounded set $X$ in Euclidean four-space with diameter $D>0$, write
+$r=R(X)^2/D^2$, where $R(X)$ is its minimum enclosing radius.
+The [paper](main.pdf) gives a computer-assisted proof that $X$ splits
+into at most five nonempty parts, each of diameter strictly below $D$,
+under either of the following conditions.
+
+* **Theorem 1.** The ratio satisfies $0.364\le r\le0.3655$.
+* **Theorem 2.** We have $r\le0.3655$ and four points of the closed
+  convex hull have their own minimum enclosing radius at least
+  $\sqrt{0.36225}\,D$. Their ball may have a different centre.
+
+Both theorems cover infinite and nonclosed sets. The examples in
+Section 8 show that each criterion can apply when the other fails.
+
+**Corollary 3** removes the upper bound $r\le0.3655$ in both criteria
+by using two further results. [Pullagurla, Theorem 1](https://doi.org/10.5281/zenodo.25596676)
+covers $0.3655\le r\le0.3665$, while [Xiang, Theorem 1.1](https://hexagonmath.org/pdf/2612.02070v1)
+covers $r\ge0.36635$. The accompanying verifier checks the finite
+steps of Theorems 1 and 2. The two external results have their own
+proofs and computational certificates.
+
+## Proof and verification
+
+The [source](main.tex) gives the geometric reductions. Four anchors
+determine a tetrahedral frame. With five supporting contacts, a
+lightest contact supplies a further constraint through its unit ball.
+The partition uses three ordered coordinate gaps and the vertical
+coordinate. If a width test fails, a violating point determines
+additional inequalities for the opposite orientation.
+
+The [Python verifier](band.py) checks parameter coverage, derives
+the constraints from the [integer data](data.json) and invokes the
+[Rust verifier](poly.rs). The latter refines rational polytopes and
+checks vertex pairs with outward rounding. The verification includes
+ties and boundaries and needs no numerical optimiser.
+
+## Reproduction
+
+Use Python 3.12, Rust 1.96.1 and Tectonic. In the directory containing
+all three verification files, run the commands below. The Python
+script compiles the Rust program with overflow checks enabled. It
+needs only the Python standard library and no third-party Rust crates.
+
+~~~sh
+python -I -B band.py
+tectonic main.tex
+~~~
+
+A successful verification covers two height intervals for four
+anchors and 274 boxes for five contacts. The three groups together
+give 684 cases and 7,293 region pairs. The expected output is
+
+~~~text
+Closed cells [112, 51, 154]
+Interpolated rows 91
+Four anchors 8 branches 76 pairs 72057193209422346
+Middle heights 565 branches 6995 pairs 72057592482775372
+Upper heights 111 branches 222 pairs 72057033622649894
+PASS: maximum squared-diameter bound 72057592482775372 / 72057594037927936
+~~~
+
+## Reading the certificate
+
+The first array contains four-anchor scores for two height intervals.
+The second contains 163 records for the first two boxes in Section 2
+and 111 for the third. Each record has six fields in this order.
+
+1. The six endpoints for $r,h,T$, with each lower endpoint followed by its upper endpoint.
+2. The proposed bound $S$ on the sum of the six edge deficits.
+3. Sparse pairs of zero-based position and nonnegative multiplier. The nine entries of $C$ are in row-major order, with 29 positions each. The first is the determinant correction. Each of the six lexicographically ordered edges and the null type has four row corrections.
+4. A choice of width tests. The empty list selects procedure 1 of Section 6. A list of triples $(a',b',d')$ selects procedure 2. Five integers represent $(H_+,a'_+,d'_+,a'_-,d'_-)$ for procedure 3.
+5. Scores for the corresponding cases. Each direct case has one quadruple. Each witness case has two, used for ranks 3 and 4 and for ranks 1 and 2 respectively.
+6. Either an empty list for the direct fifth-ball estimate or two lists of interpolation parameters, one per gap. Each entry is $100\eta$ or null for the norm estimate.
+
+Parameters in fields 1, 2, 4 and 5 and the four-anchor scores are in
+units of $10^{-8}$. The multiplier values in field 3 are in units of
+$10^{-7}$. The verifier recomputes the coefficients and all distance
+bounds from these inputs.
+
+## Scope and disclosure
+
+The general four-dimensional Borsuk problem remains open in this work.
+
+Siyuan Li organized the research and set the goals and acceptance
+criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the
+manuscript and verification code, and conducted the internal reviews.
+There has been no independent human verification. We make no
+priority claim.
