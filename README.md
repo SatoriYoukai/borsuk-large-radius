@@ -1,6 +1,35 @@
-# Four anchors and five-part Borsuk partitions at large circumradius in four dimensions
+# Five-part partitions in four dimensions at large circumradius
 
 Siyuan Li
+
+Write $r=R(X)^2/D^2$ for a bounded set $X$ of diameter $D>0$ in
+Euclidean four-space, where $R$ denotes minimum enclosing radius.
+Combining the two papers with the external results cited below
+gives a partition into at most five parts of diameter strictly less
+than $D$ under either of the following conditions.
+
+* $r\ge 0.3625$.
+* Four points $B$ can be added without increasing the diameter and
+  $R(B)^2\ge 0.3614D^2$.
+
+## Complementary pairs and a squared circumradius threshold of 0.3625 in four dimensions
+
+The [new paper](threshold.pdf) extends the range down to
+$0.3625\le r\le 0.364$. It treats difficult pairs by bounding the
+sum of two projection coefficients. The two contributions from an
+unknown displacement cancel. The four-point criterion is proved
+directly for $R(X\cup B)^2\le 0.363D^2$. The corollary uses the
+earlier paper's Corollary 3 to remove the upper bounds.
+
+Read the [source](threshold.tex) and the
+[verification guide](THRESHOLD.md) for the new finite checks.
+They use [Python](threshold.py), [Rust](threshold.rs) and the
+[integer certificate](threshold.json). The proof also uses estimates
+and Theorem 2 of the earlier paper, which has a separate
+[reproduction procedure](#reproduction). The earlier paper and its
+verification files remain unchanged.
+
+## Four anchors and five-part Borsuk partitions at large circumradius in four dimensions
 
 For a bounded set $X$ in Euclidean four-space with diameter $D>0$, write
 $r=R(X)^2/D^2$, where $R(X)$ is its minimum enclosing radius.
@@ -23,7 +52,7 @@ covers $r\ge0.36635$. The accompanying verifier checks the finite
 steps of Theorems 1 and 2. The two external results have their own
 proofs and computational certificates.
 
-## Proof and verification
+### Proof and verification
 
 The [source](main.tex) gives the geometric reductions. Four anchors
 determine a tetrahedral frame. With five supporting contacts, a
@@ -38,7 +67,7 @@ the constraints from the [integer data](data.json) and invokes the
 checks vertex pairs with outward rounding. The verification includes
 ties and boundaries and needs no numerical optimiser.
 
-## Reproduction
+### Reproduction
 
 Use Python 3.12, Rust 1.96.1 and Tectonic. In the directory containing
 all three verification files, run the commands below. The Python
@@ -63,7 +92,7 @@ Upper heights 111 branches 222 pairs 72057033622649894
 PASS: maximum squared-diameter bound 72057592482775372 / 72057594037927936
 ~~~
 
-## Reading the certificate
+### Reading the certificate
 
 The first array contains four-anchor scores for two height intervals.
 The second contains 163 records for the first two boxes in Section 2
@@ -81,13 +110,13 @@ units of $10^{-8}$. The multiplier values in field 3 are in units of
 $10^{-7}$. The verifier recomputes the coefficients and all distance
 bounds from these inputs.
 
-## Scope and disclosure
+### Scope and disclosure for both papers
 
 The general four-dimensional Borsuk problem remains open in this work.
 
 Siyuan Li organized the research and set the goals and acceptance
 criteria.
 OpenAI Codex with GPT models developed the proofs, wrote the
-manuscript and verification code, and conducted the internal reviews.
+manuscripts and verification code, and conducted the internal reviews.
 There has been no independent human verification. We make no
 priority claim.
