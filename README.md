@@ -4,17 +4,34 @@ Siyuan Li
 
 Write $r=R(X)^2/D^2$ for a bounded set $X$ of diameter $D>0$ in
 Euclidean four-space, where $R$ denotes minimum enclosing radius.
-Combining the two papers with the external results cited below
-gives a partition into at most five parts of diameter strictly less
-than $D$ under either of the following conditions.
+Combining the three papers with the external results cited below
+gives a partition into at most five nonempty parts of diameter
+strictly less than $D$ under either of the following conditions.
 
-* $r\ge 0.3625$.
+* $r\ge0.3625$.
 * Four points $B$ can be added without increasing the diameter and
-  $R(B)^2\ge 0.3614D^2$.
+  $R(B)^2\ge0.360D^2$.
+
+## Four anchors and two tests for five contacts in the Borsuk problem in four dimensions
+
+The [third paper](anchors.pdf) improves the four-point threshold
+from $0.3614$ to $0.360$ using alternating width tests. It also
+treats five affinely independent contacts supporting the smallest
+ball of the closure, with the centre in the interior of their
+simplex. For $r\ge0.361$, either all five weights at least $0.18$
+or all ten squared edge lengths at least $0.80D^2$ suffice.
+Table 1 treats further restricted classes. These conditions do
+not lower the unconditional threshold $0.3625$.
+
+See the [source](anchors.tex) and [verification guide](ANCHORS.md).
+The two new checks use [verify_four.py](verify_four.py),
+[four.json](four.json), the existing [threshold.rs](threshold.rs)
+and [verify_five.py](verify_five.py). The earlier papers and
+their verification files remain available below.
 
 ## Complementary pairs and a squared circumradius threshold of 0.3625 in four dimensions
 
-The [new paper](threshold.pdf) extends the range down to
+The [second paper](threshold.pdf) extends the range down to
 $0.3625\le r\le 0.364$. It treats difficult pairs by bounding the
 sum of two projection coefficients. The two contributions from an
 unknown displacement cancel. The four-point criterion is proved
@@ -22,7 +39,7 @@ directly for $R(X\cup B)^2\le 0.363D^2$. The corollary uses the
 earlier paper's Corollary 3 to remove the upper bounds.
 
 Read the [source](threshold.tex) and the
-[verification guide](THRESHOLD.md) for the new finite checks.
+[verification guide](THRESHOLD.md) for these finite checks.
 They use [Python](threshold.py), [Rust](threshold.rs) and the
 [integer certificate](threshold.json). The proof also uses estimates
 and Theorem 2 of the earlier paper, which has a separate
@@ -110,7 +127,7 @@ units of $10^{-8}$. The multiplier values in field 3 are in units of
 $10^{-7}$. The verifier recomputes the coefficients and all distance
 bounds from these inputs.
 
-### Scope and disclosure for both papers
+### Scope and disclosure for all three papers
 
 The general four-dimensional Borsuk problem remains open in this work.
 

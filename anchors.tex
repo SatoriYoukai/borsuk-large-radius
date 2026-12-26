@@ -1,0 +1,828 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Four anchors and two tests for five contacts in the Borsuk problem in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{Four anchors and two tests for five contacts\\in the Borsuk problem in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A set of diameter one in Euclidean four-space splits into at most
+five parts of smaller diameter if four points of squared
+circumradius at least $0.360$ can be added without increasing
+the diameter. We prove this by alternating the orientation of
+a family of width tests. For a smallest enclosing ball supported
+by five points, we give two further sufficient conditions. When
+its squared radius is at least $0.361$, either all five weights
+at least $0.18$ or all ten squared edge lengths at least $0.80$
+suffice. We obtain explicit contraction bounds in the range up
+to $0.3625$ under these five-point conditions. The proofs use
+integer certificates and rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+Write $r$ for the squared radius of the smallest enclosing ball of
+a set of diameter one in $\mathbb R^4$. By a strict partition
+we mean a partition into at most five nonempty sets whose diameters
+are all strictly below one. An upper bound on the supremum of
+distances matters even if no pair in a part realises the diameter.
+For a nonclosed set one can work on its closure, then restrict
+the partition and discard empty parts.
+
+An earlier result \cite[Corollary~3]{threshold} gives a strict
+partition for $r\ge .3625$, and also if four points of squared
+circumradius at least $.3614$ can be added while preserving diameter.
+Here Theorem~\ref{four:anchors} lowers the four-point threshold to
+$.360$. Theorem~\ref{five:thm} treats five affinely independent
+contacts whose convex hull contains the centre in its interior.
+It gives separate bounds in terms of the least barycentric
+coordinate of the centre and the shortest edge. Table~\ref{five:table}
+covers restricted classes down to $.3545$ and $.353$, respectively.
+The two tests are complementary, as examples at the end of
+Section~\ref{five:section} show.
+
+The results can be combined. In a hypothetical obstruction with
+$r\ge .360$, every minimal set of contacts supporting the ball
+forms a simplex containing a prescribed ball about the centre.
+At the same time some weight must be small and some edge short.
+Section~\ref{necessary} makes these restrictions precise.
+We do not improve the general threshold $.3625$ or settle the
+four-dimensional Borsuk problem.
+All terminating decimals in inequalities are exact.
+
+\section{Four anchors and alternating width tests}\label{four:section}
+
+\begin{theorem}\label{four:anchors}
+Let $X\subset\mathbb R^4$ have diameter one. Suppose that four points
+$B=\{p_1,p_2,p_3,p_4\}$ satisfy
+\[
+ \operatorname{diam}(X\cup B)=1,\qquad R\ge L=.360,
+\]
+where $R$ is the squared radius of the smallest ball containing $B$.
+Then $X$ splits into at most five nonempty parts of diameter strictly
+less than one.
+\end{theorem}
+
+The four points can already belong to $X$. They determine a horizontal
+frame in which we try to separate a central part from four parts indexed
+by the anchors. The key choice is which side to call up. We test the two
+directions alternately, allowing the slope to vary. A point
+that defeats a test supplies a constraint for the next direction.
+Only one such point is needed, even if many tests fail.
+
+We use the ordered coordinates of Peng and Wu
+\cite[Section~2.2 and Lemma~5.2]{four:PW}, the matrix expansion of
+Xiang \cite[Section~3]{four:X} and the tilted width argument of
+Pullagurla \cite[Lemma~4]{four:P}. The coefficient bounds and the
+witness rule below specialise \cite[pp.~3--5 and 12]{threshold}.
+
+\subsection{Geometry of the four points}
+
+Take $K$ to be the closed convex hull of $X\cup B$. It is compact and
+has diameter one by convexity of the norm and continuity. If its squared
+circumradius $r$ satisfies $r\ge u=.3625$, apply
+\cite[Corollary~3, p.~1]{threshold} to $K$. We may thus assume $r<u$.
+
+Put the centre of the ball of $B$ at zero. It lies in the convex hull
+of the contacts, since strict separation would give a displacement
+decreasing all active distances. A minimal convex representation uses
+$m$ affinely independent contacts with positive weights $\alpha_i$.
+Indeed an affine dependence permits varying the weights until one
+vanishes. Then
+\[
+ 2R=\sum_{i,j}\alpha_i\alpha_j|p_i-p_j|^2\le 1-1/m .
+\]
+Thus $m=4$. Put $\Delta_{ii}=0$, $\Delta_{ij}=1-|p_i-p_j|^2$ for
+$i\ne j$, and $d_0=\sum_{i<j}\Delta_{ij}$. Averaging squared distances
+from each $p_i$ gives $2R\le1-\alpha_i$, so summing over the other three gives $\alpha_i\ge6L-2$.
+Now
+\[
+ \tfrac38-R=\tfrac12\sum_i(\alpha_i-\tfrac14)^2+
+              \sum_{i<j}\alpha_i\alpha_j\Delta_{ij}.
+\]
+Since $3/8-L<(6L-2)^2$, we have $d_0<1$. Write the two smallest
+weights as $1/4-y\pm v$. The others average $1/4+y$. Consequently
+\[
+ \tfrac38-L\ge 2y^2+d_0(\tfrac14-y)^2+(1-d_0)v^2
+ \ge \frac{d_0}{16+8d_0},\qquad d_0\le S=\frac3{11}.
+\]
+
+Write $p_i=(b_i,0)$, let $B_0$ have columns $b_i$, and set
+\[
+ e=\mathbf1/4,\quad P=I-\mathbf1e^\top,\quad D_0=I+\Delta,\quad
+ A=(I+P\Delta P)^{1/2},\quad v_0=P\Delta e .
+\]
+Since $\|\Delta\|\le S$, $D_0$ is positive definite. The Gram identity
+$2B_0^\top B_0=D_0-(1-2R)\mathbf1\mathbf1^\top$ gives an isometry
+of the horizontal space onto $\mathbf1^\perp\subset\mathbb R^4$ with
+$\sqrt2 B_0P=AP$. Multiplying the Gram identity by $P$ and $e$
+on the two sides gives $\sqrt2 B_0e=A^{-1}v_0$.
+For each point $(x,t)$ sort the horizontal coordinates in descending
+order, breaking ties by label. Permute the anchor labels and the
+coordinate axes together. Put
+\[
+ z_j=x_{(j)}-x_{(j+1)},\quad f_j=P\sum_{i\le j}e_i,\quad
+ x=\sum_{j=1}^3z_jf_j,\quad q=|x|^2+t^2,
+\]
+where $e_i$ are the coordinate vectors in the sorted order.
+If squared distances to all anchors are at most $\rho$, averaging
+with a probability vector $\omega$ gives
+\begin{equation}\label{four:row}
+ q+Cz\le \rho-L\qquad\text{whenever}\qquad
+ C_j\le-2f_j^\top B_0\omega \quad(1\le j\le3).
+\end{equation}
+
+\subsection{Four rational rows}
+
+The first three rows below apply to every point. For two points whose
+leading pairs of labels are disjoint, the last row also applies at
+one of them.
+\begin{equation}\label{four:coefficients}
+ 10^8\begin{pmatrix}C_1\\C_2\\C_3\\C_*\end{pmatrix}
+ =
+ \begin{pmatrix}
+ 18089565&60300948&102512729\\
+ 25627340&65473003&33144871\\
+ 28134715&16079322&6483468\\
+ 25627371&65505191&30831493
+ \end{pmatrix}.
+\end{equation}
+Here are details for reproducing the bounds. For $C_k$ start with
+$\omega^0$ uniform on the last $k$ ranks. Use
+$\omega=\omega^0+\eta$ where
+$\eta=\tau(\Delta_{13}+\Delta_{23})(e_4-e_3)$,
+with $\tau=3/50$ for $k=2$ and zero otherwise. This is a probability
+vector since $\tau S<1/2$. For $C_*$ use $k=2$ and $\tau=0$.
+In this last case the true second coefficient at the other point is
+the one obtained by reversing the order, regardless of the orders
+within the two pairs. Their $f_2$ vectors are opposite in the original
+labels. The mean coefficient is $f_2^\top A f_2/\sqrt2$.
+We bound this mean for column two of $C_*$ and use individual bounds
+for its other two columns.
+
+Let $a_i=\binom{1/2}{i}$. For $f=f_j$ approximate
+$\sqrt2 f^\top B_0\omega$ by
+\[
+ F=f^\top\omega^0+
+ \sum_{i=1}^6a_i f^\top(P\Delta)^i(\omega^0+(2i-1)e)
+ +\sum_{i=0}^5a_i f^\top(P\Delta)^i\eta .
+\]
+Indeed, expand $AP\omega+A^{-1}v_0$ and use
+$\binom{-1/2}{i-1}=2ia_i$. The row sums of $\Delta$ lie in $[0,S]$,
+so $|v_0|\le S/4$ by the variance bound. Summing absolute tails gives
+an error at most
+\begin{align*}
+ E&=|f|\left(U_6\sqrt{1/k-1/4}+V_6S/4+
+             \sqrt2\tau S(U_6+|a_6|S^6)\right),\\
+ U_6&=1-\sqrt{1-S}-\sum_{i=1}^6|a_i|S^i,\qquad
+ V_6=(1-S)^{-1/2}-\sum_{i=1}^6 2i|a_i|S^{i-1}.
+\end{align*}
+For the mean replace $F$ by its average with the reversed polynomial.
+The error bound is unchanged.
+
+Singularity of the Gram matrix gives
+$\mathbf1^\top D_0^{-1}\mathbf1=1/(1-2R)$. Thus
+\[
+ H=(4-8L)\mathbf1^\top\operatorname{adj}(D_0)\mathbf1-4\det D_0\ge0 .
+\]
+We upper bound $F+\lambda H$ with nonnegative multipliers in row order
+given by
+\[
+ 10^7\lambda=\begin{pmatrix}
+ 0&0&0\\1239307&771376&325454\\1063533&0&0\\1056097&0&536073
+ \end{pmatrix}.
+\]
+Use six independent draws from the six edges with probabilities
+$\pi_{ij}=\Delta_{ij}/S$ and a null type of probability $1-d_0/S$.
+For each of the $924$ count vectors $m$ replace a monomial
+$\prod\pi_i^{b_i}$ of degree $j$ by
+$\prod(m_i)_{b_i}/(6)_j$, using falling factorials. This is the
+conditional probability of a prescribed initial sequence given
+the counts, whenever those counts have positive probability.
+The largest resulting value $M$ bounds the polynomial by averaging.
+The verifier computes ordered products by removing a draw at a time.
+It rounds $-\sqrt2(M+E)$ down to units of $10^{-8}$ using outward
+square root bounds on a grid of step $2^{-48}$.
+This gives \eqref{four:coefficients}.
+
+\subsection{The centre and the choice of direction}
+
+Choose the vertical axis so that the centre of the ball of $K$ is
+$(Y,h)$ with $h\ge0$. Apply \eqref{four:row} there with $\rho=u$.
+Column by column, $(C_{1j}+2C_{3j})/3\ge .28|f_j|$ since
+$|f_j|^2=j(4-j)/4$. By the triangle inequality,
+\[
+ h^2+.28|Y|\le u-L=.0025.
+\]
+Thus $h\le.05$, and every point of $K$ satisfies
+$|x|\le\sqrt u+.0025/.28<.612$ and $|t|\le\sqrt u+.05<.66$.
+The Gram matrix of the $f_j$ has nonnegative entries and diagonal
+at least $3/4$, so $0\le z_j\le 1$.
+
+In either orientation write $t$ for the height in that orientation
+and $\sigma h$ for the centre height, $\sigma=\pm1$.
+Given $h\in[a,b]$, expansion of the enclosing ball inequality gives
+\begin{equation}\label{four:ball}
+ q\le u+4.4(u-L-a^2)+\sigma(a+b)t+.66(b-a)-a^2.
+\end{equation}
+Indeed $2|x|<4.4\cdot .28$ and $|2h-a-b|\le b-a$.
+
+For each interval we make ten tests in alternating directions,
+starting at $\sigma=1$. Each asks whether the whole of $K$ satisfies
+\begin{equation}\label{four:test}
+ -t+c z_2+w z_3\le D,\qquad 0\le 2c\le w.
+\end{equation}
+In the first eight tests $w>0$. The last two have $w=c=0$ and their
+two values of $D$ sum to one. If both failed, the violating points
+would differ in height by more than one. Choose the first successful
+test.
+
+Unless the first test succeeded, use the preceding failure, except
+that for test ten we use the failure of test seven. In either case
+this is a failure in the opposite direction with $\bar w>0$, where
+bars denote the failed parameters. Fix a violating point and let
+$J$ be its last label. In the chosen orientation, throughout $K$,
+\begin{equation}\label{four:witness}
+ -t+\bar w x_J-\sum_{i\ne J}\beta_i x_i
+ \le \sqrt{1+\bar w^2+\sum_{i\ne J}\beta_i^2}-\bar D
+\end{equation}
+for physical labels $i$ and any $0\le\beta_i\le\bar w-\bar c$ with
+sum $\bar w$. At the violating point the two leading labels together
+carry weight at least $\bar c$. Thus the left side there is at most
+$-t-\bar w z_3-\bar c z_2<-\bar D$. Its increase is at most the norm
+of the functional by diameter one. For each point assign the following
+weights in order of increasing coordinate outside $J$,
+\[
+ (\bar w-\bar c,\bar c,0),\quad
+ (\bar w-\bar c,\bar c/2,\bar c/2),\quad
+ (\bar w/2,\bar w/2,0),\quad
+ (\bar w/3,\bar w/3,\bar w/3).
+\]
+This gives four valid inequalities with the same fixed $J$.
+
+\subsection{The partition and its verification}
+
+The file \texttt{four.json} lists thirteen records $[a,b,T]$.
+All entries are in units of $10^{-8}$. The closed intervals join
+end to end from zero to $.05$. In the ten rows of $T$ the first
+sixteen numbers specify four affine functions of $z$, each with
+constant term last. The final four numbers are $s,w,c,D$ with
+$s\ge0$. Use the row of the successful test. Choose the affine
+function at the rank of $J$, or the first one if there is no $J$.
+Assign the central colour if $t$ is at least that function.
+Otherwise assign the leading label, except that when $J$ ranks
+second and $z_1\le s z_2$ we assign $J$.
+
+We give details of the exact check to clarify how it controls the
+supremum for each colour. A region records central or peripheral
+membership, the rank of $J$ if present and the selected peripheral
+rank if applicable. Include both sides on all boundaries. Impose
+\eqref{four:test}, the available inequalities \eqref{four:witness},
+\eqref{four:ball} and the three ordinary rows \eqref{four:row}
+with $\rho=1$. For each pair of regions of the same colour type,
+enumerate permutations taking ranks at the first point to ranks at
+the second. They must match $J$ if present and the selected label
+for peripheral points. For central points with disjoint leading pairs,
+impose $C_*$ at the first point and test all ordered pairs of regions
+using separate copies for that first point. This covers the order
+in which the strengthened row holds. Otherwise unordered pairs with
+repetition suffice since exchanging the points inverts the permutation.
+There are $30$ comparisons for test one and $98$ for each later test
+per interval.
+
+The verifier uses the clipping procedure of
+\cite[Section~9, pp.~13--14]{threshold}. Begin with
+$y=(z_1,z_2,z_3,t)\in[-1,1]^4$, nonnegative gaps and the affine
+conditions. For a convex constraint $q(y)+g^\top y+e'\le0$,
+at any $p$ we may add
+\[
+ (\nabla q(p)+g)^\top y\le q(p)-e'.
+\]
+Scale each plane by a positive rational. For a scaled row
+$A'^\top y\le b'$ round $A'$ to integers $m$ and use right side
+$\lceil b'+\|m-A'\|_1\rceil$. The cube ensures containment.
+The root in \eqref{four:witness} is rounded up to mesh $10^{-12}$.
+
+For completeness, increase right side $i$ by $\varepsilon^{i+1}$
+in insertion order. For sufficiently small positive $\varepsilon$
+no dependent set of normals is simultaneously active, by distinct
+powers. Clip the simple perturbed cube one half-space at a time.
+An old vertex on the new plane at zero perturbation is classified by
+the first nonzero coefficient expressing the new normal in the active
+basis in insertion order. A positive coefficient excludes the vertex.
+If all vanish the new plane's own perturbation retains it.
+The new vertices are intersections with crossing edges, since a
+cut through the relative interior of a higher dimensional face leaves
+a segment there. Each has three old active planes and the new one.
+Connect back to the surviving endpoint and match new neighbours by
+common triples of planes, which specify edges of a simple four-polytope.
+The convex hull of the limiting vertices contains the unperturbed
+region by taking a subsequence of convex combination weights.
+
+Cramer's rule uses integer entries bounded by $2^{23}$, so determinant
+magnitudes are at most $24\cdot2^{92}$ and residual numerators at
+most $120\cdot2^{115}<2^{127}$. Floor vertex coordinates to mesh
+$2^{-26}$. The map from $y$ to $4(x,t)$ has integer entries and
+absolute row sums at most six. Thus lifting the grid integers gives
+$2^{28}(x,t)$ with errors at most six. After matching the labels,
+add twelve to each absolute difference and sum the five squares.
+This numerator is at most $5(12\cdot2^{26}+12)^2<2^{63}$.
+Dividing by $2^{56}$ bounds squared distance. By separate convexity
+it suffices to check vertex pairs. If a comparison has not passed,
+the verifier adds valid tangents at the floored vertices of a worst
+pair and repeats. Refinement preserves all previous bounds.
+
+{\raggedright Place \texttt{threshold.rs} and \texttt{four.json} beside the script.
+Run \texttt{python -I -B verify\_four.py}. The largest bound
+over $13(30+9\cdot98)=11856$ comparisons is\par}
+\[
+ \frac{72057589859554752}{2^{56}}<1.
+\]
+This gives a strict diameter bound for each part when $r<u$. In
+either branch restrict the partition of $K$ to $X$ and discard empty
+parts, proving Theorem~\ref{four:anchors}.
+
+\begin{remark}
+For a full-dimensional example put $\delta=53/200$ and
+$c=(8+4\delta)^{-1/2}$. Take the four anchors
+\[
+ (\pm\sqrt{1-\delta}/2,0,(1+\delta)c,0),\qquad
+ (0,\pm1/2,-c,0)
+\]
+and add $(0,0,0,1/10)$ to form $X$. Cross distances and the second
+pair's distance equal one. The first pair has squared distance
+$1-\delta$. The four anchors balance zero with weights proportional
+to $1,1,1+\delta,1+\delta$ and each has squared norm
+$R=1/4+c^2=653/1812$. The fifth point is inside their ball and
+within unit distance of each anchor. Thus $r=R\in(.360,.361)$.
+\end{remark}
+\section{Five contacts}\label{five:section}
+
+A polar frame for all five contacts gives a simple partition.
+After one translation we label a point by its largest coordinate.
+The last one or two coordinates in decreasing order identify the
+unit balls we use to bound the cell. Their contribution depends on
+the same edge deficits that constrain the contact weights.
+Keeping that dependence gives two tests.
+
+\begin{theorem}\label{five:thm}
+Let $K\subset\mathbb R^4$ be compact of diameter one, with smallest
+enclosing ball centred at $0$ and of squared radius $r$.
+Let $p_1,\ldots,p_5\in K$ be affinely independent, with
+$\|p_i\|^2=r$, $\sum_i\lambda_i p_i=0$, $\sum_i\lambda_i=1$
+and $\lambda_i>0$. Put $u=.3625$. Suppose one of the following
+conditions holds for a single row of Table~\ref{five:table}.
+\begin{itemize}
+\item Weight test (left). $\ell\le r\le u$ and all $\lambda_i\ge\mu$.
+\item Edge test (right). $\ell\le r\le U$ and all
+$\|p_i-p_j\|^2\ge1-m$ for $i\ne j$.
+\end{itemize}
+Then $K$ splits into at most five nonempty parts, each of squared
+diameter at most $V/10^8<1$ from the chosen row.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Independent tests for five contacts. $N$ counts feasible
+bases in the vertex calculation.}\label{five:table}
+\begin{tabular}{@{}rrrr@{\qquad}rrrrr@{}}
+\toprule
+$\ell$ & $\mu$ & $N$ & $V$ & $\ell$ & $U$ & $m$ & $N$ & $V$\\
+\cmidrule(r){1-4}\cmidrule(l){5-9}
+.361  & .1800 & 50 & 99764808 & .361 & .3625 & .20 & 50 & 99915748\\
+.360  & .1825 & 50 & 99823372 & .360 & .3625 & .19 & 50 & 99898633\\
+.359  & .1850 & 50 & 99967736 & .359 & .3625 & .18 & 51 & 99929570\\
+.358  & .1885 & 51 & 99895172 & .358 & .3625 & .17 & 51 & 99996538\\
+.357  & .1915 & 51 & 99947138 & .357 & .3580 & .16 & 51 & 99578236\\
+.356  & .1950 & 51 & 99910696 & .356 & .3625 & .15 & 51 & 99714455\\
+.355  & .1980 & 48 & 99938641 & .355 & .3625 & .14 & 50 & 99524391\\
+.3545 & .2000 & 48 & 99848971 & .354 & .3625 & .13 & 43 & 99491909\\
+      &       &    &          & .353 & .3625 & .12 & 43 & 99661175\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, when $.361\le r\le u$, the first weight test applies
+if the hyperplane opposite a lightest contact lies at distance
+$h\ge .1322$ from the centre. Indeed, write the signed heights
+as $-h$ on the face and $t>0$ at the remaining contact, as in
+Xiang \cite[pp.~2--3, (2.2)--(2.4)]{four:X}.
+The least weight is $h/(h+t)\ge .1322/(.1322+\sqrt u)>.18$.
+
+\subsection{The frame and the common estimates}
+
+Peng and Wu give a criterion for nearly equal weights
+\cite[p.~16, Theorem~5.5]{four:PW}. We use their five-point polar
+representation \cite[p.~22, proof of Corollary~5.12]{four:PW}
+and their ordering and tangent method for the regular simplex
+\cite[pp.~29--30, proof of Theorem~8.1]{four:PW}.
+We give the full argument for both tests here.
+
+Fix a row. Write $g=1-2r$, $G=1-2\ell$ and let $E$ have zero
+diagonal and entries $1-\|p_i-p_j\|^2$ off the diagonal. Thus
+\[
+ E_{ij}\ge0,\qquad
+ I+E=(2p_i^\top p_j+g)_{ij},\qquad (I+E)\lambda=g\mathbf1 .
+\]
+For the edge test set $\mu=(1-2U-m)/(1-m)>0$.
+Then $\lambda_i\ge\mu$ follows from
+$1-2U\le g\le\lambda_i+m(1-\lambda_i)$.
+In both tests $\lambda_i\le G$ and the row sums $s=E\mathbf1$
+satisfy
+\[
+ s_i\le(G-\lambda_i)/\mu\le G/\mu-1
+\]
+as in \cite[p.~3, (2.4)]{four:X}. Take $D=G/\mu-1$ for the
+weight test and $D=\min(G/\mu-1,4m)$ for the edge test.
+Then $\|E\|\le\max_i s_i\le D<1$ by symmetry and the table.
+
+Put $P=I-\mathbf1\mathbf1^\top/5$, $M=PEP$, $A=(I+M)^{1/2}$.
+Identify the ambient space isometrically with $\mathbf1^\perp$
+in $\mathbb R^5$ so that
+\[
+ p_i=A(e_i-\lambda)/\sqrt2.
+\]
+Indeed the vectors on the right span that space and have Gram matrix
+$(I+E-g\mathbf1\mathbf1^\top)/2$ by the equation for $\lambda$.
+
+Write $\eta=\lambda-\mathbf1/5$. Use $c=.063$ for the weight
+test and $c=0$ for the edge test. Label $X\in K$ by an index
+maximising the coordinates of $Z=X-cA\eta/\sqrt2$, breaking ties
+by index. For each point reorder the data together so that
+$Z_1\ge\cdots\ge Z_5$ with the chosen label first. For $1\le j\le4$
+put
+\[
+ z_j=Z_j-Z_{j+1},\quad f_j=P\sum_{i\le j}e_i,\quad
+ q_j=1-j/5,\quad \Lambda_j=\sum_{i\le j}\lambda_i .
+\]
+Then $Z=\sum_j z_j f_j$ and
+$Q(z)=\|Z\|^2=z^\top Bz$ with $B_{ij}=\min(i,j)-ij/5$.
+In particular $\|f_j\|^2=jq_j$.
+
+We seek inequalities $Q(z)+C_k^\top z\le\beta_k$ for $k=0,3,4$.
+The enclosing ball gives row $0$. For $k=3,4$ take
+$n=5-k$, $J=\{k+1,\ldots,5\}$, $\rho=\mathbf1_J/n$,
+$S=\sum_{i\in J}s_i$ and
+\[
+ w=\lambda-\rho+c\eta=f_k/n+(1+c)\eta .
+\]
+Average $\|X-p_i\|^2\le1$ over $i\in J$.
+Dropping $c^2\|A\eta\|^2/2$ and using $r\ge\ell$ gives
+\begin{equation}\label{five:average}
+ Q(z)+\sqrt2\, Z^\top A w
+ \le\beta_k=1-\ell-\frac c5(1+S/n-5G).
+\end{equation}
+Indeed the other constant from the translation is
+$c\eta^\top(I+E)(\lambda-\rho)=c((1+S/n)/5-g)$.
+
+Here and below $[x]_-=\lfloor10^9\sqrt x\rfloor/10^9$ and
+$[x]_+=[x]_-+10^{-9}$. On a spectral interval $[-D_-,D_+]$
+for $M$, let $a+bt$ interpolate $[1-D_-]_-$ and $[1+D_+]_-$
+at the two endpoints. Set
+\[
+ T=1/(4b)+b-a,\qquad p=a+T/2,\qquad W_0=A-aI-bM .
+\]
+The verifier checks $a>b>0$. By concavity the line lies below
+$\sqrt{1+t}$. The difference equals
+$T-b(\sqrt{1+t}-1/(2b))^2$. Hence $0\preceq W_0\preceq TI$ and
+$\|A-pI-bM\|\le T/2$.
+
+For $\delta=\max(0,j-k)$ we have
+\[
+\begin{aligned}
+ f_j^\top w&=(1+c)\Lambda_j-cj/5-\delta/n,\\
+ f_j^\top Mw&=(1+c)(j/5-\Lambda_j)-f_j^\top E\rho-c f_j^\top s/5 .
+\end{aligned}
+\]
+The second identity uses $E\lambda=g\mathbf1-\lambda$.
+Given bounds $L_j\le\Lambda_j$, $Y_j\ge f_j^\top E\rho$,
+$F_j\ge f_j^\top s$ and $W\ge\|w\|$, we obtain
+\begin{equation}\label{five:projection}
+\begin{aligned}
+ f_j^\top A w\ge{}&
+ (1+c)(p-b)L_j+(b-c(p-b))j/5-p\delta/n\\
+ &-bY_j-bcF_j/5-TW[jq_j]_+/2 .
+\end{aligned}
+\end{equation}
+To form $C_{kj}$ in \eqref{five:average}, multiply a lower bound
+for this projection by $[2]_-$ if nonnegative and $[2]_+$ otherwise.
+This is valid since $z_j\ge0$.
+
+\subsection{The weight test}
+
+Use $D_-=D_+=D$ and put $\epsilon=1/5-\mu$.
+The nonnegative numbers $\lambda_i-\mu$ sum to $5\epsilon$, so
+$\|\eta\|^2\le20\epsilon^2$. Also
+$-j\epsilon\le f_j^\top\eta\le(5-j)\epsilon$.
+Since $\|A-I\|\le1-\sqrt{1-D}$, expanding $\|X\|^2\le u$ gives
+\[
+ C_{0j}=-c[2]_+\epsilon
+ \big(j+(1-[1-D]_-)[4j(5-j)]_+\big),\qquad \beta_0=u .
+\]
+Indeed $\sqrt{20}\|f_j\|=\sqrt{4j(5-j)}$.
+For the other two rows we can take
+\[
+ W=\left[k/(5n)+2(1+c)\epsilon+20(1+c)^2\epsilon^2\right]_+
+\]
+by expanding $\|f_k/n+(1+c)\eta\|^2$.
+
+Keep $S$ in \eqref{five:average} and put $\xi=nD-S$.
+Since $S\le(nG-1+\Lambda_k)/\mu$, we have
+$\Lambda_k\ge1-n\mu-\mu\xi$. Thus we may use
+\[
+\begin{aligned}
+ L_j&=j\mu+\mathbf1_{\{j\ge k\}}\max(0,1-5\mu-\mu\xi),\\
+ Y_j&=q_jS/n,\qquad
+ F_j=q_j(jG-L_j)/\mu-j(S-\delta D)/5 .
+\end{aligned}
+\]
+For $Y_j$ use $f_j\le q_j\mathbf1$ entrywise. For $F_j$ the
+first $j$ row sums total at most $(jG-L_j)/\mu$ and the others
+total at least $S-\delta D$.
+
+For each $k$ it suffices to keep the pairs $(C_k,\beta_k)$ at
+$\xi=0,nD$ and at $(1-5\mu)/\mu$ if inside this interval.
+Indeed, before rounding the outer $\sqrt2$, the left side minus
+the right side is affine between consecutive breakpoints for fixed
+$z$. It is nonpositive at the true parameter, hence at one endpoint
+of that segment. Rounding there only lowers the left side.
+The successful endpoint can depend on the point and on $k$.
+
+\subsection{The edge test}
+
+Here $c=0$, $C_0=0$ and $\beta_0=U$. We first improve the
+spectral interval. For a unit vector in $\mathbf1^\perp$, let
+$t$ be the sum of its $j$ positive entries. The negative entries
+sum to $-t$, so $1\ge t^2/j+t^2/(5-j)$ and $t^2\le6/5$.
+In the quadratic form of $E$, summing unlike signs gives a lower
+bound $-2mt^2$, and summing like signs gives an upper bound
+$m(2t^2-1)$. As $M\mathbf1=0$, we may take
+\[
+ D_-=\min(D,12m/5),\qquad D_+=\min(D,7m/5).
+\]
+
+\paragraph{Nested sets of labels.}
+If a set of $k$ labels has total weight $L$, any subset $I'$ of
+size $0<j<k$ has weight $L'$ satisfying
+\begin{equation}\label{five:nested}
+ L'\ge F_{jk}(L)=\frac{L-(k-j)t_j+j\mu v_j}{1+v_j},
+ \quad t_j=G-jm\mu>0,\quad v_j=(1-m)\mu/t_j .
+\end{equation}
+Indeed $jg-L'=\sum_i\lambda_i\sum_{a\in I'}E_{ia}$.
+The inner sum is at most $(j-1)m$ inside $I'$ and $jm$ outside.
+For each of the $k-j$ other labels in the larger set the saving
+from $jm$, after weighting, is at least
+\[
+ \lambda_i\max(0,jm-s_i)\ge
+ \lambda_i\max(0,\lambda_i-t_j)/\mu
+ \ge t_j(\lambda_i-t_j)/\mu .
+\]
+Summing and using $g\ge m+(1-m)\mu$ gives
+$(1-m)(L'-j\mu)\ge t_j(L-L'-(k-j)t_j)/\mu$, as required.
+
+Put $F_{0k}=0$, $F_{kk}(L)=L$. Any $j$ weights sum to at least
+$\kappa_j$, where $\kappa_0=0$, $\kappa_5=1$ and
+\[
+ \kappa_j=\max\{j\mu,1-(5-j)G,F_{j5}(1)\}\quad(1\le j\le4).
+\]
+Sort the weights increasingly as $a_1,\ldots,a_5$. Then
+\[
+ \sum_j a_j^2=a_5-\sum_{i=1}^4(a_{i+1}-a_i)\sum_{j\le i}a_j
+ \le\sum_{j=1}^5 a_j(\kappa_j-\kappa_{j-1}).
+\]
+By Cauchy--Schwarz and $f_k^\top\eta\le n/5-\kappa_n$ we have
+\[
+ \|\eta\|^2\le e^2=\sum_{j=1}^5(\kappa_j-\kappa_{j-1})^2-1/5,
+ \qquad W=\left[k/(5n)+2(1/5-\kappa_n/n)+e^2\right]_+ .
+\]
+
+\paragraph{Deficits between the two groups.}
+Return to $k=3,4$ and write $L=\Lambda_k$.
+For $i\le k$ put $r_i=(E\rho)_i\in[0,m]$.
+Then $X_*=\sum_{i\le k}r_i\le\min(km,D)$.
+Sum the equations for the last $n$ labels and drop their internal
+deficits to get
+\begin{equation}\label{five:mass}
+ L\ge 1-nG+n\sum_{i\le k}\lambda_i r_i .
+\end{equation}
+Divide $[0,\min(km,D)]$ into $192$ equal closed intervals.
+For one $[x,y]$ containing $X_*$, write $x=tm+\zeta$ with
+$t=\lfloor x/m\rfloor<k$ and $0\le\zeta<m$.
+Let $S_j$ be the sum of the $j$ smallest weights among the first
+$k$ labels. Allocating mass $x$ at capacity $m$ to the smallest
+weights first minimises the weighted sum. Hence
+\[
+ \sum_{i\le k}\lambda_i r_i\ge(m-\zeta)S_t+\zeta S_{t+1}.
+\]
+Replace each $S_j$ independently by $\kappa_j$ or $F_{jk}(L)$.
+Each of the four resulting expressions $\alpha L+\beta$ has
+$0\le\alpha\le m$ and gives
+$L\ge(1-nG+n\beta)/(1-n\alpha)$ by \eqref{five:mass}.
+Let $L_0$ be the maximum of these bounds and $\kappa_k$.
+By \eqref{five:nested}, monotonicity and $\mu\le\lambda_i\le G$,
+\[
+ L_j=\max\{\kappa_j,\ L_0+\delta\mu-\max(0,k-j)G,\
+ F_{\min(j,k),k}(L_0)+\delta\mu\}
+ \le\Lambda_j .
+\]
+For $j>k$ we have $(j,k)=(4,3)$. Replace $L_4$ by the larger of
+its current value and $1-G+\mu\max(0,2x-3m)$.
+Of the total deficit $2X_*$ across
+the groups, at most $3m$ goes to label $4$.
+The equation for $\lambda_5$ gives the claim.
+
+For $j\le k$ take $Y_j=\min(q_j y,jm-jx/5)$ since the first
+$j$ entries of $E\rho$ sum to at most $\min(jm,X_*)$ and all
+entries sum to at least $X_*$. For $(j,k)=(4,3)$ take $Y_4=y/5$
+since $f_4^\top E\rho=X_*/5-3E_{45}/10$.
+Use \eqref{five:projection} with the $cF_j$ term zero.
+When $j=k$, take the larger of that bound and
+\[
+ (a-b)L_k+bk/5-bY_k-Tne^2/4 .
+\]
+Indeed $f_k^\top W_0w\ge -n\eta^\top W_0\eta/4$ by completing
+the square with $f_k+n\eta/2$ and using $W_0\succeq0$.
+After multiplying by the directed bound for $\sqrt2$, take the
+minimum in each column over all intervals. This gives a single
+valid row for each $k$ since $\beta_k=1-\ell$ throughout.
+
+\subsection{The finite calculation}
+
+For each $k=0,3,4$ at least one candidate $(C_k,\beta_k)$ works
+for the given $z$. We construct linear inequalities valid for all
+these choices. For a nonzero direction $t$ set $h$ equal to
+$\ell+Q(t)$ for $k=0$ or $1-\ell+Q(t)$ otherwise, rounded down
+to a multiple of $10^{-4}$. For each candidate put
+$\sigma=[(h-\beta_k)/Q(t)]_-$. The verifier checks $h>0$ and
+$h\ge\beta_k$. Since
+$Q(z)\ge2\sigma(Bt)^\top z-\sigma^2 Q(t)$, we obtain
+\[
+ \sum_j z_j \min_{(C_k,\beta_k)}
+ \frac{C_{kj}+2\sigma(Bt)_j}{h}\le1.
+\]
+Indeed the working candidate gives the inequality even before
+taking the separate minima, and all gaps are nonnegative.
+
+The list \texttt{DIRECTIONS} in \texttt{verify\_five.py}
+specifies $1000t$ for eight directions at $k=0$ and four at each
+of $k=3,4$. Multiply by $10^7$ and round each left coefficient
+down to an integer. Together with $z\ge0$ this gives twenty
+halfspaces. Their intersection contains the origin and is bounded
+since the verifier finds a row with all coefficients positive.
+
+Consider two points with the same label and gap vectors $z,y$.
+Their common translation cancels. The first label agrees and
+reverse pairing of the remaining four coordinates minimises the
+inner product by rearrangement. The prefixes of lengths $i,j$
+then overlap in $1+\max(0,i+j-6)$ labels. Thus squared distance
+is at most
+\[
+ Q(z)+Q(y)-2z^\top Hy,\qquad H_{ij}=1+\max(0,i+j-6)-ij/5 .
+\]
+This is the squared norm of a linear function of $(z,y)$.
+By convexity its maximum on the product of the polytope with itself
+occurs at a vertex pair.
+
+The verifier tries all $\binom{20}4=4845$ active sets, solving
+nonsingular systems by Cramer's rule and checking every inequality.
+This covers every vertex, possibly with repetitions. For vertices
+$x/p$ and $y/t$ with positive denominators, it evaluates
+\[
+ \frac{t^2x^\top(5B)x+p^2y^\top(5B)y-2pt\,x^\top(5H)y}{5p^2t^2}.
+\]
+All operations use integers or rationals, with integer square roots
+for the directed bounds. Run \texttt{python -B verify\_five.py}
+with Python 3.9 or later and its standard library.
+It prints and checks the two halves of Table~\ref{five:table}
+in order, with the decimal inputs scaled by $10^4$ and $V$ the
+ceiling of $10^8$ times the maximum. The uniform bounds pass to
+the suprema within the nonempty classes. This proves
+Theorem~\ref{five:thm}.
+
+\begin{remark}
+All rows admit full-dimensional examples. Take a regular simplex
+of squared circumradius $r$ centred at zero, adjoin
+$p_1-p_1/\sqrt r$ and take the convex hull. Each squared edge
+is $5r/2\ge .8825$. The extra point lies inside the ball and
+has farthest vertex $p_1$ at distance one. Equal weights certify
+minimality since the weighted mean squared distance to any centre
+$y$ is $r+\|y\|^2$.
+
+Even at $r=.361$ the two tests are independent for the chosen
+contacts. For the weight test alone take equal weights and
+$E_{12}=.39$, $E_{34}=E_{35}=E_{45}=.195$, with symmetry and
+all other entries zero. The row sums are $.39$, so the polar
+formula above constructs the required simplex of diameter one.
+For the edge test alone set $h=.17\sqrt r/.83$ and take
+$p_5=(0,\sqrt r)$ and
+$p_i=(\sqrt{r-h^2}\,v_i,-h)$ for $1\le i\le4$, with $v_i$
+unit regular tetrahedral vertices centred at zero.
+The weights are $.17$ at $p_5$ and $.83/4$ elsewhere.
+Both $2r/.83$ and $8(r-h^2)/3$, the two squared edge lengths,
+lie in $[.80,1)$. Adjoin $(0,\sqrt r-1)$ to attain diameter
+one. Its squared distances to the first four vertices are
+$r+(1-\sqrt r)^2-2h(1-\sqrt r)<1$.
+\end{remark}
+
+\section{Necessary conditions at large radius}\label{necessary}
+
+\begin{corollary}
+Suppose a compact set $K$ of diameter one in $\mathbb R^4$ has no
+strict partition and its smallest enclosing ball is centred at
+zero with squared radius $r\ge .360$. Then $r<.3625$.
+Every inclusion-minimal set of contact points whose convex hull
+contains zero consists of five affinely independent points
+$p_1,\ldots,p_5$. Such sets exist. For every such simplex,
+with barycentric weights $\lambda_i$ at zero, we have
+\[
+ \overline B(0,\sqrt{r-.360})\subset
+ \operatorname{int}\operatorname{conv}\{p_1,\ldots,p_5\},
+ \qquad
+ \lambda_i>\frac{\sqrt{r-.360}}{\sqrt r+\sqrt{r-.360}} .
+\]
+Moreover
+\[
+\begin{array}{c|cc}
+ r & \min_i\lambda_i & \min_{i<j}\|p_i-p_j\|^2 \\ \hline
+ {[.360,.361)} & < .1825 & < .81\\
+ {[.361,.3625)} & < .1800 & < .80
+\end{array}
+\]
+where both inequalities in the applicable row must hold.
+\end{corollary}
+\begin{proof}
+The upper limit on $r$ follows from \cite[Corollary~3]{threshold}.
+The centre is in the convex hull of the contact set. Indeed,
+strict separation from this compact convex hull would give
+a direction with uniformly positive scalar product on the
+contacts, hence also on a neighbourhood of them in $K$. Moving
+the centre a little in that direction would reduce the radius,
+using compactness of the remainder. By Carath\'eodory's theorem
+and minimality one obtains a simplex with at most five contacts
+and positive weights.
+
+For any convex combination $z=\sum_i a_i p_i$ of contacts and
+any point $y$,
+\[
+ \sum_i a_i\|p_i-y\|^2=r-\|z\|^2+\|z-y\|^2 .
+\]
+Thus if at most four contacts occur, their squared circumradius
+is at least $r-\|z\|^2$. Whenever $\|z\|^2\le r-.360$ this
+contradicts Theorem~\ref{four:anchors}, padding to four points
+from $K$ if necessary. A set with fewer than four points itself
+admits a strict partition. Taking $z=0$ first shows that every
+minimal supporting simplex has five vertices and contains $0$
+in its interior. Taking $z$ on any facet now shows that every
+boundary point is farther than $\sqrt{r-.360}$ from zero,
+giving the ball inclusion by convexity.
+
+If the facet opposite $p_i$ has signed height $-h_i$, with
+$p_i$ at height $t_i>0$, the ball inclusion gives
+$h_i>\sqrt{r-.360}$. Since $t_i\le\sqrt r$ we get the asserted
+bound from $\lambda_i=h_i/(h_i+t_i)$. The remaining restrictions
+follow by applying both tests of Theorem~\ref{five:thm}.
+\end{proof}
+
+\section*{Disclosure}
+Siyuan Li organised the research and set the goals and acceptance
+criteria. OpenAI Codex with GPT models developed the proofs, wrote
+the manuscript and verification code, and conducted the internal
+reviews. There has been no independent human verification.
+We make no priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{threshold}
+S.~Li,
+\emph{Complementary pairs and a squared circumradius threshold
+of 0.3625 in four dimensions}, research manuscript, 2026.
+\href{https://github.com/SatoriYoukai/borsuk-large-radius/blob/028fa58d04ee230d056bac6fa2146413ab0a161a/threshold.pdf}{Fixed version and verification files}.
+\bibitem{four:PW}
+Q.~Peng and P.~Wu, \emph{Five-partitions of sets in four dimensions with prescribed
+circumradius}, preprint, version 3.0.0,
+\href{https://doi.org/10.5281/zenodo.24895333}{Zenodo 24895333}.
+
+\bibitem{four:P}
+A.~R.~Pullagurla,
+\emph{Four-dimensional sets of diameter one with squared circumradius
+between 0.3655 and 0.3665 split into five pieces of smaller diameter
+(computer-assisted)}, preprint, 24 December 2026,
+\href{https://doi.org/10.5281/zenodo.25596676}{Zenodo 25596676}.
+
+\bibitem{four:X}
+C.~Xiang, \emph{Five-part Borsuk partitions in four dimensions at
+small and large circumradius}, preprint, 14 December 2026,
+\href{https://hexagonmath.org/pdf/2612.02070v1}{Hexagon 2612.02070v1}.
+
+\end{thebibliography}
+\end{document}
