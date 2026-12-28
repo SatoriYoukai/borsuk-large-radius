@@ -4,13 +4,43 @@ Siyuan Li
 
 Write $r=R(X)^2/D^2$ for a bounded set $X$ of diameter $D>0$ in
 Euclidean four-space, where $R$ denotes minimum enclosing radius.
-Combining the three papers with the external results cited below
+Combining the four papers with the external results cited below
 gives a partition into at most five nonempty parts of diameter
 strictly less than $D$ under either of the following conditions.
 
-* $r\ge0.3625$.
+* $r\ge0.362$.
 * Four points $B$ can be added without increasing the diameter and
   $R(B)^2\ge0.360D^2$.
+
+## Two poles and complementary projections for five-part partitions in four dimensions
+
+The [fourth paper](extension.pdf) proves the range
+$0.362\le r\le0.3625$. When the smallest support weight is close
+to an upper bound, we use two contacts as poles and order the other
+three in a plane. For the remaining intermediate heights we sharpen
+a projection bound for pairs with disjoint leading labels. The
+last two anchor constraints give an extra estimate for the final
+ordered gap. For the lowest subinterval we can distinguish the
+ends of a marked edge by comparing their incident deficits.
+The general Borsuk problem in dimension four remains open.
+
+The [source](extension.tex) and [verification guide](EXTENSION.md)
+give the proofs and exact checks. Run **all three drivers** for the
+1,379 records of the fourth paper. The table gives elapsed times
+for one full run of each driver with two workers. Times vary by machine
+and system load.
+The denominators refer to upper bounds on squared distance.
+
+| Driver | Squared-radius range | Records | Denominator | Measured time |
+| --- | --- | ---: | --- | ---: |
+| [extension.py](extension.py) | $[.3624,.3625]$ and shared tests | 574 | $(3\cdot 2^{26})^2$ for poles, $2^{56}$ otherwise | 26 min 32 s |
+| [advance.py](advance.py) | $[.3623,.3624]$ and shared tests | 433 | $2^{56}$ | 24 min 40 s |
+| [final.py](final.py) | $[.362,.3623]$ | 372 | $2^{56}$ | 25 min 3 s |
+
+The first two drivers check the first ten groups. The last driver
+checks another three groups. They use the older papers and their
+unchanged verification routines. The earlier version containing
+the first three papers is [available here](https://github.com/SatoriYoukai/borsuk-large-radius/tree/5311a1549e2a4e29e4a75c3b6560793e44a05c5c).
 
 ## Four anchors and two tests for five contacts in the Borsuk problem in four dimensions
 
@@ -20,8 +50,8 @@ treats five affinely independent contacts supporting the smallest
 ball of the closure, with the centre in the interior of their
 simplex. For $r\ge0.361$, either all five weights at least $0.18$
 or all ten squared edge lengths at least $0.80D^2$ suffice.
-Table 1 treats further restricted classes. These conditions do
-not lower the unconditional threshold $0.3625$.
+Table 1 treats further restricted classes. The unconditional
+threshold at the time of the third paper was $0.3625$.
 
 See the [source](anchors.tex) and [verification guide](ANCHORS.md).
 The two new checks use [verify_four.py](verify_four.py),
@@ -127,7 +157,7 @@ units of $10^{-8}$. The multiplier values in field 3 are in units of
 $10^{-7}$. The verifier recomputes the coefficients and all distance
 bounds from these inputs.
 
-### Scope and disclosure for all three papers
+### Scope and disclosure for all four papers
 
 The general four-dimensional Borsuk problem remains open in this work.
 
@@ -135,5 +165,7 @@ Siyuan Li organized the research and set the goals and acceptance
 criteria.
 OpenAI Codex with GPT models developed the proofs, wrote the
 manuscripts and verification code, and conducted the internal reviews.
+For the fourth paper, Google Antigravity with Gemini 4 Neon
+assisted in comparing the previously published verification routines.
 There has been no independent human verification. We make no
 priority claim.

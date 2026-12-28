@@ -1,0 +1,2567 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Two poles and complementary projections for five-part partitions in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\grp}[1]{\texttt{\detokenize{#1}}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\adj}{adj}
+\title{Two poles and complementary projections for\\ five-part partitions in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A bounded set of positive diameter in Euclidean four-space admits
+a partition into at most five sets of strictly smaller diameter
+if the square of its minimum enclosing radius divided by the square
+of its diameter is at least $0.362$. We prove the new band
+$[0.362,0.3625]$ by an exact computational certificate.
+When a lightest contact has weight near an upper bound, a second
+contact accounts for most of the deficit in its row of squared
+distances. Using this pair as poles reduces the horizontal
+ordering to three labels. Farther from that bound we improve a
+projection estimate for pairs of points with complementary leading
+labels. A second estimate uses the difference of two anchor
+constraints to recover information lost in averaging them.
+For the lowest subinterval we distinguish the ends of a marked
+edge by comparing the sums of the deficits incident to them.
+\end{abstract}
+
+\section{Result and reduction}
+Let $X\subset\R^4$ be bounded with $D=\diam X>0$.
+Write $R(X)$ for the radius of a smallest enclosing ball and
+$r=R(X)^2/D^2$. A \emph{strict partition} has at most five
+nonempty parts, each of diameter strictly below $D$.
+All terminating decimals are exact rationals.
+
+\begin{theorem}\label{thm:band}
+If $.362\le r\le .3625$, then $X$ has a strict partition.
+\end{theorem}
+
+\begin{corollary}\label{thm:all}
+The same conclusion holds for every $r\ge .362$.
+\end{corollary}
+
+\begin{proof}
+For $r\ge .3625$ use \cite[Corollary~3]{threshold}.
+That result combines \cite[Theorem~1]{threshold} up to $.364$,
+\cite[Theorem~1]{band} from $.364$ to $.3655$,
+Pullagurla \cite[Theorem~1]{P} from $.3655$ to $.3665$, and
+Xiang \cite[Theorem~1.1]{X} from $.36635$ onwards.
+A cover suffices since we can remove overlaps in order and discard
+empty sets. Apply Theorem~\ref{thm:band} to the remaining band.
+\end{proof}
+
+The three companion papers \cite{band,threshold,anchors} supply
+estimates and the integer clipping algorithm used here.
+The tetrahedral polar frame and ordered gaps follow Peng and Wu
+\cite[Section~2.2 and proof of Lemma~5.2]{PW}.
+We use Xiang's lightest-contact argument and polynomial averaging
+\cite[Lemmas~2.1 and~3.1]{X}. The alternating tests in
+Section~\ref{flank:sec} build on the tilted width argument of
+Pullagurla \cite[Lemma~4]{P} via \cite[Section~2]{anchors}.
+Our certificate recomputes bounds for the new band. The larger-radius
+theorems and two tests from \cite{anchors} are cited separately.
+The general Borsuk problem in dimension four remains open.
+
+\paragraph{Contacts and notation.}
+Scale to diameter one and take the closed convex hull $K$.
+Every enclosing ball is preserved. The diameter is preserved as
+well, since a difference of two convex combinations is a convex
+combination of pairwise differences. Centre a smallest enclosing
+ball at zero. Its contacts are the $p\in K$ with $|p|^2=r$.
+For five affinely independent contacts with positive weights
+$\lambda_i$ of sum one balancing zero, delete one of least weight
+$\mu=\lambda_5$. Use coordinates
+\[
+ p_i=(b_i,-h)\ (1\le i\le4),\qquad p_5=(Y,T),\qquad
+ T=h(1/\mu-1)\ge4h>0,\qquad g=1-2r .
+\]
+Indeed zero is interior to this simplex. We call $h$ the deletion
+height. Put $\Delta_{ii}=0$ and $\Delta_{ij}=1-|b_i-b_j|^2$
+for distinct retained indices. Define
+\[
+ M=\max_{i<j}\Delta_{ij},\qquad
+ p=\max\{\Delta_{12}+\Delta_{34},\Delta_{13}+\Delta_{24},
+          \Delta_{14}+\Delta_{23}\}.
+\]
+Thus $M\le p$. All choices of contacts and of a deleted index are
+common to the whole set.
+
+\begin{proof}[Proof of Theorem~\ref{thm:band} using the propositions below]
+Zero belongs to the convex hull of the contacts. Otherwise a
+separating direction would move the centre closer to all of
+them and to a relative neighbourhood of them in $K$. The compact
+remainder has uniform slack, so a small move would reduce the
+radius. A shortest convex representation uses $k\le5$ affinely
+independent contacts with positive weights, since a dependence
+would allow elimination of a weight. As
+\[
+ 2r=\sum_{i,j}\lambda_i\lambda_j|p_i-p_j|^2
+ \le1-\sum_i\lambda_i^2\le1-1/k ,
+\]
+we have $k=4$ or $5$. For four, the contacts themselves have
+squared radius $r$ since their mean squared distance to a point
+$x$, with these weights, is $r+|x|^2$. Apply
+\cite[Theorem~1]{anchors}, which needs only $.360$ and permits
+anchors in $K$.
+
+For five, $T\le\sqrt r$. If $h\ge .1322$ then
+\[
+ \lambda_i\ge\mu=\frac h{T+h}\ge
+ \frac{.1322}{\sqrt{.3625}+.1322}>.18 .
+\]
+These contacts meet the weight condition of
+\cite[Theorem~2, Table~1, first row]{anchors}, valid for
+$.361\le r\le.3625$. It gives squared diameters at most $.99764808$.
+The edge condition in the other half of that table concerns all
+ten edges and will not be assumed.
+
+Proposition~\ref{second:prop} covers $h\le .0505$ and
+Proposition~\ref{flank:prop} covers $.08\le h\le .1322$.
+Divide the remaining range by squared radius.
+\begin{itemize}
+\item For $.3624\le r\le .3625$, the same proposition handles
+$M\ge .20$, as well as $p\le .14$ up to $h=.0515$ and
+$p\le .125$ from there through $h=.053$. Apply
+Proposition~\ref{mid:prop} to the rest.
+\item For $.3623\le r\le .3624$, Proposition~\ref{second:prop}
+handles $M\ge .15$ or $h\ge .076$ within this range.
+For $.0505<h<.076$ take the column of
+Proposition~\ref{strip:prop} containing $h$, using either at a tie.
+If $p$ is at least the tabulated value, use that proposition.
+Otherwise Proposition~\ref{second:prop} applies, since its
+small-matching intervals contain the corresponding column intervals.
+\item For $.362\le r\le .3623$, again use
+Proposition~\ref{second:prop} if $M\ge .15$ or $h\ge .076$.
+It remains to consider $.0505<h<.076$ and $M<.15$.
+If $p\ge .14$, Proposition~\ref{directed:prop} applies.
+For $p<.14$ the first small-matching test of
+Proposition~\ref{second:prop} suffices up to $h=.052$.
+At larger heights let $q$ be the entry for $h$ in the table
+of Proposition~\ref{strip:prop}, using either column at a boundary.
+For $p\le q$ use Proposition~\ref{second:prop}, and for
+$q\le p<.14$ use Proposition~\ref{directed:prop}.
+\end{itemize}
+All three arguments use Proposition~\ref{pole:transfer}
+at the lower end of the admissible $T$ interval.
+Restrict each partition of $K$ to the scaled set, discard empty
+parts and undo the scaling.
+\end{proof}
+
+\section{The common verification method}\label{sec:engine}
+
+We use two frames. In Section~\ref{pole:sec} the horizontal plane
+is $\one^\perp$ in $\R^3$. Elsewhere the horizontal space is
+$\one^\perp$ in $\R^4$, with $\one$ the all-ones column.
+In the latter case put $e=\one/4$, $P=I-\one e\tr$,
+$B_0=(b_1,\ldots,b_4)$, $A=(I+P\Delta P)^{1/2}$.
+Whenever the row sums of $\Delta$ are at most $n<1$, the frame
+of \cite[Section~3]{threshold} satisfies
+\[
+ \sqrt2 B_0 P=AP,\qquad \sqrt2 B_0e=A^{-1}P\Delta e .
+\]
+Indeed $2B_0\tr B_0=I+\Delta-(1-2r+2h^2)\one\one\tr$.
+Restrict the Gram identity to $\one^\perp$ for the first
+equation, then use the cross term with $e$ for the second.
+Sort each horizontal component $X$ in decreasing order, breaking
+ties by physical label. Relabel the columns in this order and
+write $z_j=X_j-X_{j+1}$, $f_j=P\sum_{i\le j}e_i$. Then
+$X=\sum_j z_jf_j$. All label comparisons below refer to the
+original physical labels, with ranks specified separately.
+
+\paragraph{Regions and comparisons.}
+The proof for each parameter box specifies a rule common to $K$
+for assigning points to at most five parts. Within a part we
+compare finitely many regions, retaining both closed sides at a
+tie if necessary. These regions can impose conditions on a pair
+of points solely for verifying their distance. The assignment of
+a point to its part never depends on its partner. The only
+non-affine constraints used for clipping have supporting planes
+proved valid for the relevant region. A row
+$q(y)+c\cdot y+d\le0$ with a positive quadratic form $q$ gives
+the half-space
+\[
+ (\nabla q(y_0)+c)\cdot y+d-q(y_0)\le0
+\]
+at any test point $y_0$. A special tangent in Section~\ref{mid:sec}
+will be justified directly.
+
+\paragraph{Exact arithmetic.}
+We use the algorithm proved in \cite[Section~9]{threshold},
+with the same clipping code \grp{threshold.rs}. For four horizontal
+labels the variables are $y=(z_1,z_2,z_3,v)$, with $v$ the
+working height. They lie in the unit cube $[-1,1]^4$ because
+$|X|^2\ge3z_j^2/4$, $|X|^2\le r$, and the translations below
+keep $|v|<1$. On this cube replacing a row $a\cdot y\le b$ by
+\[
+ m\cdot y\le\left\lceil L'b+\sum_j|m_j-L'a_j|\right\rceil
+\]
+for $L'>0$ and integer $m$ rounds it outwards. Coefficients and
+right sides after rounding have modulus at most $2^{23}$.
+Clipping uses successive symbolic positive perturbations of
+right sides, exact determinant signs and the limiting vertices.
+Their convex hull contains the required region. Overflow checks
+are enabled.
+
+Write $G_*=2^{26}$. The code floors every coordinate of each
+limiting vertex in units of $1/G_*$. For four labels the map
+back to $4(X,v)$ is
+\[
+ (z_1,z_2,z_3,v)\longmapsto
+ (3z_1+2z_2+z_3,-z_1+2z_2+z_3,-z_1-2z_2+z_3,
+ -z_1-2z_2-3z_3,4v).
+\]
+The absolute rounding error per coordinate in grid units
+is at most six. After the permissible rank permutations we add
+12 to each absolute coordinate difference and divide the sum of
+their squares by $(4G_*)^2=2^{56}$. Section~\ref{pole:sec} gives
+the corresponding three-label rule. Squared distance is separately
+convex, so a bound for all vertex pairs suffices. A failed test
+can suggest more supporting planes. Refining preserves earlier
+upper bounds. Taking a maximum of finitely many strict upper
+bounds gives the required strict bound even for a supremum.
+
+\section{Two poles and three sectors}\label{pole:sec}
+
+Under the edge and height conditions below, a lightest weight near
+its upper bound forces a second contact close to the lightest one. We use these two points as
+poles. The remaining three determine a frame in a plane, leaving
+two coordinates for the sum and difference of the poles.
+Throughout this section set
+\[
+ l=.36,\quad u=.3625,\qquad g_0=1-2u=.275,\quad G=1-2l=.28 .
+\]
+
+\begin{lemma}\label{pole:partition}
+Let $K\subset\R^4$ have diameter one and lie in the ball about zero
+of squared radius $r\in[l,u]$. Suppose five points $p_+,p_-,p_1,p_2,p_3$
+on its sphere can be adjoined simultaneously without increasing the
+diameter. Write $2d=|p_+-p_-|$. Assume the last three are pairwise
+at squared distance at least $.80$, and the six squared distances
+from them to the poles are at least $1-s$. Then $K$ has a strict
+partition into at most five parts if $d\in[k/100,(k+1)/100]$ and
+$10^4s$ is at most the corresponding entry, in increasing order of $k$.
+\[
+\begin{array}{c@{\qquad}rrrrr}
+\toprule
+ k&\multicolumn{5}{c}{\text{Upper bounds on }10^4s}\\
+\midrule
+ 10,\ldots,14&283&317&350&433&442\\
+ 15,\ldots,19&500&533&567&600&633\\
+ 20,\ldots,24&667&700&733&767&800\\
+ 25,\ldots,29&833&867&900&933&967\\
+ 30,\ldots,34&1000&1008&967&925&933\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Use local coordinates and labels for this lemma, with $s$ the
+cross deficit bound and $b_0,b_1$ scalar bounds. Fix an eligible interval $[d_0,d_1]$ and take $s$ at its listed
+limit. For rational $t\ge0$ let $L(t)$ be $\sqrt t$ rounded down
+to the $10^{-12}$ grid and put $U(t)=L(t)+10^{-12}$.
+Use the orthogonal sum and difference of the poles as the last two
+axes. In these coordinates
+\[
+ p_\pm=(0,a,\pm d),\quad a=\sqrt{r-d^2},\qquad
+ p_i=(U_i,\eta_i,t_i),\quad U_i\in\R^2 .
+\]
+With $g=1-2r$ and $\epsilon_{i,\pm}=1-|p_i-p_\pm|^2\in[0,s]$,
+\[
+ 2a\eta_i=-g+(\epsilon_{i,+}+\epsilon_{i,-})/2,\qquad
+ 4dt_i=\epsilon_{i,+}-\epsilon_{i,-}.
+\]
+Thus $a_0\le a\le a_1$, $b_0\le\eta_i\le b_1<0$ and $|t_i|\le V$, where
+\[
+ a_0=L(l-d_1^2)>0,\quad a_1=U(u-d_0^2),\quad
+ b_0=-\frac{G}{2a_0},\quad b_1=-\frac{g_0-s}{2a_1},\quad V=\frac{s}{4d_0}.
+\]
+
+\paragraph{The planar frame.}
+Put
+\begin{align*}
+ Z&=\max\{b_0^2,((G-s/2)/(2a_0))^2+V^2\},\\
+ J&=\min\{b_1^2,((g_0-s/2)/(2a_1))^2-V^2\}.
+\end{align*}
+At the four corners of the deficit square, $\eta_i^2+t_i^2$
+is at most $Z$ by substitution. Convexity gives the same bound
+throughout the square. Cauchy gives
+$\eta_i\eta_j+t_it_j\le Z$. For the lower bound observe that
+$-\eta_i\ge-b_1+d_0|t_i|/a_1$ since the sum of the two deficits
+is at most $2s$ minus their absolute difference. Multiplying these
+positive lower bounds and subtracting $|t_it_j|$ gives a separately
+affine expression in $|t_i|,|t_j|$. Its minimum on $[0,V]^2$ is
+$J$, by the four corners.
+
+Set $r_0=l-Z$, $r_1=u-b_1^2$. Then $r_0\le |U_i|^2\le r_1$.
+For distinct indices the distance bounds give
+\[
+ L_c=\frac{-G-2Z}{2r_0}\le\cos\angle(U_i,U_j)
+ \le\frac{-g_0+.20-2J}{2r_1}=H_c .
+\]
+Here and below \grp{poles.py} checks the signs used in the bounds,
+in particular $0<r_0\le r_1$ and $-1<L_c\le H_c<0$. It finds and
+checks a multiple $x$ of $10^{-6}$ in $[0,.35]$ with
+\[
+ \max_{t\in\{L_c,H_c\}}|t+1/2-x^2|^2\le3x^2(1-x^2).
+\]
+The three directions cannot lie in a closed semicircle since all
+pairwise angles are obtuse. Thus their cyclic gaps are the smaller
+angles. Put $\beta=\arcsin x<\pi/6$. Each gap is within $2\beta$
+of $2\pi/3$ since $\cos(2\pi/3\pm2\beta)=-1/2+x^2\mp
+\sqrt3\,x\sqrt{1-x^2}$. Place three equispaced unit vectors
+$e_i$ in the same cyclic order. The three differences of unwrapped
+arguments between $U_i$ and $e_i$ have range at most $2\beta$,
+since even the first and last differ by a gap error. Rotating by
+the midrange ensures $\angle(U_i,e_i)\le\beta$ for each $i$.
+
+\paragraph{Necessary inequalities.}
+Identify the plane with $\one^\perp\subset\R^3$, taking the $e_i$
+to be the normalized projections of the coordinate vectors.
+For $(X,w,t)\in K$ sort the coordinates of $X$ in decreasing order,
+breaking ties by original label, and permute the $e_i$ and the three
+anchors accordingly. Put $z_j=X_j-X_{j+1}$, $v=|t|$ and
+$y=(z_1,z_2,w,v)$. Then
+\begin{align*}
+ X&=\sqrt{2/3}(z_1e_1-z_2e_3)
+   =\tfrac13(2z_1+z_2,-z_1+z_2,-z_1-2z_2),\\
+ q(y)&=|X|^2+w^2+t^2=\tfrac23(z_1^2+z_1z_2+z_2^2)+w^2+v^2 .
+\end{align*}
+Use $(a_*,b_*)=(a_0,b_0)$ if $w\le0$ and $(a_1,b_1)$ if $w\ge0$.
+Write $c=L(1-x^2)$, $\sigma=U(3)$, $f=L(8r_0/3)$.
+The ball, the farther pole and the last anchor give
+\begin{align}
+ q&\le u,\qquad q-2a_*w+2d_0v\le1-l,\notag\\
+ q&+f(c-\sigma x)z_1/2+fc z_2-2b_*w-2Vv\le1-l .\label{pole:basic}
+\end{align}
+Indeed $e_1,-e_3$ make angles at most $\pi/3+\beta,\beta$
+with $-U_3$, respectively. Both cosines are positive.
+
+\paragraph{Using the last two anchors together.}
+For $w\ge0$ average their squared distance constraints. Write
+$S_*=U_2+U_3$ and let $\tau$ be the sum of their four deficits
+to the poles. With
+\[
+ W_j=\frac{\min(j,4s-j)}{4d_0},\qquad B_j=\frac{g_0-j/4}{a_1}
+ \quad(0\le j\le4s)
+\]
+we have $|t_2+t_3|\le W_\tau$ since the two sums for the two poles
+lie in $[0,2s]$. Also $B_\tau\le-\eta_2-\eta_3\le(G-\tau/4)/a_0$.
+Thus $|p_2+p_3|^2\ge4l-1$ gives
+\[
+ |S_*|^2\ge4l-1-((G-\tau/4)/a_0)^2-W_\tau^2 .
+\]
+Put $L_*=L(r_0)$, $R_*=U(r_1)$. The component of $S_*$ perpendicular
+to $e_1$ has length at most
+\[
+ K_*=\sigma(R_*-L_*)/2+2R_*\bigl(x/2+\sigma(1-c)/2\bigr).
+\]
+Indeed the ideal signed sines are $\pm\sqrt3/2$, and each changes
+by at most $x/2+\sigma(1-c)/2$ by the sine addition formula.
+Both projections on $e_1$ are negative, so
+\begin{align*}
+ -\sqrt{2/3}\,e_1\cdot S_*&\ge A_\tau,\qquad
+ A_j=\sqrt{\tfrac23\bigl(4l-1-((G-j/4)/a_0)^2-W_j^2-K_*^2\bigr)},\\
+ \sqrt{2/3}\,e_3\cdot S_*&\ge C_*=
+ L(2/3)\bigl(L_*c-R_*(1+\sigma x)/2\bigr)>0 .
+\end{align*}
+The second estimate uses $e_3\cdot U_3\ge L_*c$ and
+$e_3\cdot U_2\ge-R_*(1+\sigma x)/2$. The radicand is concave
+on each side of $2s$ and checked nonnegative at $0,2s,4s$.
+Thus $A_j$ too is concave on each piece.
+
+The averaged constraint has the term $-X\cdot S_*$ in place of
+$-2X\cdot U_3$. It gives
+$q+A_\tau z_1+C_*z_2+B_\tau w-W_\tau v\le1-l$.
+Replacing three coefficients by $A,B,H$ costs at most the
+largest loss at $j=0,2s,4s$, by convexity in $j$ on each piece.
+Since $z_1,w,v\ge0$ and $2z_1^2/3+w^2+v^2\le u$, Cauchy gives
+\begin{equation}\label{pole:joint}
+\begin{gathered}
+ q+Az_1+C_*z_2+Bw+Hv\le 1-l+\max_{j\in\{0,2s,4s\}} U(u D_j),\\
+ D_j=\tfrac32(A-L(A_j^2))_+^2+(B-B_j)_+^2+(H+W_j)_+^2 ,
+\end{gathered}
+\end{equation}
+where $(t)_+=\max(t,0)$. We use all combinations of
+$A\in\{.32,.40,.46\}$, $B-(g_0-s)/a_1\in\{.06,.14,.23\}$ and
+$H\in\{0,-2V\}$.
+
+\paragraph{The five parts and the strict bound.}
+For each $k$, \grp{poles.json} supplies the box
+$(l,u,d_0,d_1,s,.20)$ scaled by $10^4$ and a score
+$(\theta_1,\theta_2,\theta_3,\theta_4)$ scaled by $10^6$.
+If $v\ge\theta_1z_1+\theta_2z_2+\theta_3w+\theta_4$, assign the
+point to one of two polar parts according to $t\ge0$ or $t<0$.
+Otherwise assign it to the sector given by the original label
+of its first coordinate in sorted order.
+For two points in one polar part use reverse order for the second
+horizontal triple and difference $v-v'$ in the last coordinate.
+In one sector match first to first, reverse the other two ranks
+and use $v+v'$. Always use $w-w'$. These rules bound distance
+from above by minimizing the horizontal inner product among the
+allowed matches and bounding the absolute last difference.
+
+Use the outer half-spaces and exact clipping of
+\cite[Section~9]{threshold} with these changes.
+Here $z_1,z_2,v\ge0$ and $y\in[-1,1]^4$ since $q\le u$.
+Use the closed score sides, each split into $w\le0$ and $w\ge0$.
+For \eqref{pole:basic} and, on the latter side, \eqref{pole:joint},
+replace $q$ at a trial point $p$ by
+$\nabla q(p)\cdot y-q(p)$, where
+\[
+ \nabla q(y)=((4z_1+2z_2)/3,(2z_1+4z_2)/3,2w,2v).
+\]
+This yields necessary linear inequalities by convexity.
+For $N=2^{26}$ apply the map
+\[
+ (a,b,c,e)\longmapsto(2a+b,-a+b,-a-2b,3c,3e)
+\]
+to the coordinatewise floors of $Ny$ at the vertices.
+It approximates $3N(X,w,v)$ with error at most three in each
+coordinate. After the specified permutation and sign change, add
+six to each absolute difference before squaring and summing.
+Divide by $(3N)^2$. Separate convexity of the squared distance
+expression makes this vertex bound valid throughout both polytopes.
+The verifier tests all three unordered pairs of signs of $w$,
+including repetitions, in each mode. For a failed test it tries a tangent
+at each rounded endpoint of a worst pair, using the largest row
+residual there. Further cuts preserve earlier bounds.
+
+Across the 25 boxes the largest accepted bound is
+\[
+ \frac{40532309386080966}{40532396646334464}<1 .
+\]
+This controls squared diameters as suprema. Discarding empty
+parts proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{pole:transfer}
+Suppose a compact set $K$ of diameter one has five affinely independent
+contacts balancing the centre of its smallest ball with positive weights.
+Let $r\in[l,u]$ and delete a lightest contact. Suppose each of the
+six retained edges has deficit at most $.20$, i.e.\ $M\le.20$. Put
+\[
+ C=C(g,h)=g/2+h^2/(g+2h^2),\qquad m=m(g,h)=h(1/C-1).
+\]
+A strict partition into at most five parts exists if
+$T\le m+\epsilon h$ for some applicable entry below, equivalently
+$\mu\ge C/(1+\epsilon C)$ for that entry.
+\[
+\begin{array}{cc@{\qquad}cc@{\qquad}cc}
+\toprule
+ h&\epsilon&h&\epsilon&h&\epsilon\\
+\midrule
+{}[.030,.035]&.080 &[.045,.050]&.130 &[.060,.095]&.150\\
+{}[.035,.040]&.100 &[.050,.055]&.140 &[.095,.100]&.140\\
+{}[.040,.045]&.117 &[.055,.060]&.145 &[.100,.105]&.130\\
+\bottomrule
+\end{array}
+\]
+In particular the condition $T\le m+.13h$ suffices on $[.0505,.08]$,
+with no restriction on the matching sum $p$.
+\end{proposition}
+
+\begin{proof}
+With the ball centre at zero, return to $p_i=(b_i,-h)$ for $i\le4$,
+$p_5=(Y,T)$ with $b_i,Y\in\R^3$. Now $w$ denotes a column vector. Write
+$\mathcal D_{ij}=1-|p_i-p_j|^2$ off the diagonal and zero on it,
+and let $\lambda$ be the weights of sum one. Then
+\[
+ I+\mathcal D=
+ \begin{pmatrix}I+\Delta&w\\w\tr&1\end{pmatrix}
+ =(2p_i\cdot p_j+g)_{ij},\qquad
+ (I+\mathcal D)\lambda=g\one.
+\]
+We have $\mu=\lambda_5=h/(T+h)$ by balance.
+The augmented vectors $(\sqrt2 p_i,\sqrt g)$ are independent,
+so this Gram matrix is positive definite. Every row sum of
+$\mathcal D$ is at most $d_*=g/\mu-1$ because $\lambda_i\ge\mu$.
+The fifth Schur complement is
+\[
+ \kappa=1-w\tr(I+\Delta)^{-1}w
+       =2g(T+h)^2/(g+2h^2).
+\]
+Indeed the first four vectors span the three horizontal directions
+and the line through $(-\sqrt2 h,\sqrt g)$ in the last two
+coordinates. The squared distance of the fifth vector to that
+span gives the formula.
+
+Write $z=(T-m)/h=1/\mu-1/C$ and $D(g,h)=g/C-1$. Expansion yields
+\begin{equation}\label{pole:identity}
+ d_*=D(g,h)+gz,\qquad d_*^2-1+\kappa=2gz(1+Cz).
+\end{equation}
+In fact $z\ge0$. This holds directly if $\mu\le g/2$. Otherwise
+$\|\mathcal D\|\le d_*<1$ by the row sums. In the inverse series for
+$I+\mathcal D$ the odd powers contribute nonpositively to entry
+$(5,5)$, so $1/\kappa\le1/(1-d_*^2)$. Now use \eqref{pole:identity}
+and $1+Cz=C/\mu>0$. Hence $0\le z\le\epsilon$.
+
+\paragraph{Bounding the retained block.}
+On a subinterval $[a,b]$ of the height table put
+$\xi=.015+b^2<1/24$ and $S=16\xi/(1-8\xi)<1$.
+We show $\|\Delta\|\le S$. Each row sum of $\Delta$ is at most
+$.60$ by $M\le.20$. Thus
+$(I+\Delta)^{-1}\one=(I-\Delta^2)^{-1}(I-\Delta)\one$
+is positive by the geometric series. Normalize it to a vector
+$\alpha$ of sum one. The singular Gram matrix of the $b_i$ is
+\[
+ \tfrac12(I+\Delta)+(r-h^2-1/2)\one\one\tr .
+\]
+Its nullspace is spanned by $\alpha$, by invertibility of $I+\Delta$.
+With $t=\min(1,\sum_{i<j\le4}\Delta_{ij})$ and the two least entries
+of $\alpha$ written $1/4-v\pm y$, we obtain
+\begin{align*}
+ \xi\ \ge\ 3/8-r+h^2
+ &=\tfrac12\sum_i(\alpha_i-1/4)^2+
+                 \sum_{i<j}\alpha_i\alpha_j\Delta_{ij}\\
+ &\ge 2v^2+t(1/4-v)^2+(1-t)y^2\ \ge\ \frac{t}{16+8t}.
+\end{align*}
+Here the other two entries average $1/4+v$, and we used the
+least pair product and minimized in $v$. Hence $t\le S<1$,
+so $t$ is the full deficit sum and bounds the operator norm.
+
+\paragraph{Concentration on one partner.}
+Use the bounds
+\begin{align*}
+ D_-&=D(g_0,b)\le D(g,h)\le D(G,a)=D_+,\qquad 0<D_-\le D_+<1,\\
+ C&\le C_+=G/2+b^2/(g_0+2b^2),\qquad E=2G\epsilon(1+C_+\epsilon).
+\end{align*}
+Indeed $C/g=1/2+h^2/(g^2+2gh^2)$ decreases with $g$ and increases
+with $h$. Set $\delta=d_*^2-|w|^2\ge0$ since $\sum_i w_i\le d_*$.
+Dropping odd powers in the inverse series for $I+\Delta$ gives
+$1-\kappa\le |w|^2/(1-S^2)$, so
+$\delta\le E+S^2(1-\kappa)\le E+S^2$.
+Also
+\[
+ |\Delta w|\le\|\Delta w\|_1
+ \le\sum_i w_i(d_*-w_i)\le\delta .
+\]
+Bounding the even terms of degree at least two using this estimate
+gives $1-\kappa\le |w|^2+\delta^2/(1-S^2)$ and therefore
+\[
+ \delta\le 2gz(1+Cz)+\delta^2/(1-S^2).
+\]
+Starting at $B=E+S^2$, replace $B$ six times by
+$E+B^2/(1-S^2)$ rounded up to the $10^{-9}$ grid. Each value bounds
+$\delta$. The verifier checks $2B<D_-^2$ and $B<1-S^2$ at the end.
+
+Put $x=\max_i w_i$. Then $x>d_*/2$ since $|w|^2\le xd_*$
+and $\delta<d_*^2/2$. Also $|w|^2\le x^2+(d_*-x)^2$.
+Taking the smaller root for $d_*-x$ and using $\delta^2\le B\delta$
+above gives
+\[
+ d_*-x\le\frac{\delta}{d_*+\sqrt{d_*^2-2\delta}}\le\rho gz,\qquad
+ \rho=\frac{2(1+C_+\epsilon)}
+ {(1-B/(1-S^2))(D_-+L(D_-^2-2B))}.
+\]
+For the other direction, Cauchy in the $I+\Delta$ inner product
+gives $x^2\le w\tr(I+\Delta)^{-1}w=1-\kappa$ since each diagonal
+entry is one. As $\kappa$ increases with $T$, evaluation at $T=m$
+in \eqref{pole:identity} yields $x\le D(g,h)\le D_+$.
+
+Choose $p_5$ and the partner attaining $x$ as the poles. Their
+squared distance satisfies
+\[
+ 1-D_+\le4d^2=1-x\le1-D_-+(\rho-1)_+G\epsilon .
+\]
+Deleting the common entry $x$ in their two rows leaves each
+cross deficit at most $\rho G\epsilon$. The other three contacts
+still satisfy the squared distance bound $.80$.
+The routine \grp{transfer} in \grp{poles.py} checks all 30 closed
+height intervals of length $.0025$ from the table. The triples
+in \grp{HEIGHTS} encode $(10^4a,10^4b,10^3\epsilon)$ before
+subdivision. In each, the
+displayed interval lies in $[4(.10)^2,4(.35)^2]$.
+For every intersecting closed interval
+$[4d_0^2,4d_1^2]$ from Lemma~\ref{pole:partition}, it checks
+$\rho G\epsilon\le s$ at the listed limit, with 99 intersections
+in all. The lemma applies.
+\end{proof}
+
+\paragraph{An equality example.}
+For any $r\in[l,u]$ set $a=\sqrt{r-.04}$ and $\eta=-g/(2a)$.
+Take the convex hull of
+\[
+ (0,a,\pm.2),\qquad (\sqrt{r-\eta^2}\,e_i,\eta,0)\quad(1\le i\le3),
+\]
+with equispaced unit vectors $e_i$ in the plane. The cross distances
+are one, and $3(r-\eta^2)\in(.89,.92)$ is the squared distance
+between any two of the last three points. This is a full-dimensional
+simplex. Giving each pole weight $\mu=g/1.84$ and sharing the rest
+equally balances zero, so the ball is minimal and the poles are
+lightest. On deleting a pole, $d_*=.84$ and $w$ is supported at the
+other pole with entry $.84$. Its corresponding row in $\Delta$
+vanishes, so $\kappa=1-.84^2$. Thus \eqref{pole:identity} gives
+$T=m$ and $h^2=g^2/(23-2g)$, with $.057<h<.060$.
+
+\section{Three ranges of the deletion height}\label{flank:sec}
+
+\begin{proposition}\label{flank:prop}
+Let the compact set $K\subset\R^4$ of diameter one have five affinely independent
+contacts balancing the centre of its smallest ball with positive
+weights. Choose a lightest contact to delete. With $h,M,p$ for
+this choice, each line below suffices for a strict partition of $K$.
+\[
+\begin{array}{lllc}
+\toprule
+ r & h & \text{Additional condition} & \text{Group}\\
+\midrule
+{}[.3623,.3625] &(0,.0505] & \text{none} & \grp{low}\\
+{}[.3623,.3625] &[.0505,.0515]&p\le .14 & \grp{low}\\
+{}[.3623,.3625] &[.0515,.053]&p\le .125 & \grp{low}\\
+{}[.3624,.3625] &[.0505,.08]& M\ge .20 & \grp{dual}\\
+{}[.362,.3625] &[.08,.1322]& \text{none} & \grp{high}\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+
+We prove the proposition in this section. At small $h$ we can
+place the origin in the plane of the four anchors and try both
+vertical orientations. An edge of large deficit gives a distinguished
+pair of labels, which we use to choose between peripheral
+parts. At larger $h$ we keep more information about how the
+same deficits affect an anchor ball and the fifth ball.
+
+\paragraph{Common bounds.}
+Use the frame and verification of Section~\ref{sec:engine}.
+Here are the conventions needed for the three groups.
+Write $s=\sum_{i<j\le4}\Delta_{ij}$, $r_i=\sum_{j\le4}\Delta_{ij}$
+and $w_i=1-|(b_i,-h)-(Y,T)|^2$. Throughout $r\ge .362$.
+In the four-weight estimate of \cite[Section~2]{band} the quantity
+$(1-2\mu)(3/8-r)+3\mu^2/8$ is at most $.0228$ by convexity on
+$[0,1/5]$. Thus $s<1$ and the retained contacts have squared
+circumradius $r-h^2$. Use $[l,u]$ from the relevant line and
+$h\in[a,b]$. For $1/3<L\le l-b^2$ we have
+\[
+ s_0=16(3/8-u+a^2)\le s\le
+ S_0(L)=\frac{16(3/8-L)}{1-8(3/8-L)}<1
+\]
+by \cite[Section~2.1]{threshold}. Except where specified, take
+$L=l-b^2$, which is at least $.362-.1322^2>1/3$.
+
+For unshifted coordinates let $t$ be the original height and
+$q=|X|^2+t^2$. Use the initial range $[0,.61]$ for $T$, since
+$4h\le T\le\sqrt u<.61$. The function \grp{parameters} of
+\grp{threshold.py} gives $m\le T\le H$, $s\le S$, $r_i\le n$,
+$0<n\le S<1$, by \cite[Sections~3.1--3.2]{band}
+and \cite[Section~2.1]{threshold}. In particular $a>0$ for
+every such box, $G=1-2l\in[.275,.276]$ is in the stated
+monotonicity range and $2h^2<g^2$. Set $g_0=1-2u$ and
+\begin{align*}
+ d&=g/\mu-1,\qquad
+ g_0(1+T/b)-1\le d\le D(T)=G(1+T/a)-1,\\
+ \bar\alpha&=(I+\Delta)^{-1}\one,\\
+ U_-(T)&=\frac{g_0-2bT}{g_0+2b^2}
+ \le U_*=\bar\alpha\tr w=\frac{g-2hT}{g+2h^2}
+ \le U_+(T)=\frac{G-2aT}{G+2a^2}.
+\end{align*}
+The latter bounds use $g>2h^2$ as in \cite[Section~5]{threshold}.
+
+In the sorted frame $X=\sum_j f_jz_j$ of Section~\ref{sec:engine},
+averaging the anchor balls with a probability vector $\omega$
+on the four ranks and using $z_j\ge0$ gives
+\begin{equation}\label{flank:anchor}
+ q+2ht+Cz\le1-r,\qquad C_j\le-2f_j\tr B_0\omega .
+\end{equation}
+In the relaxed row replace $2h$ by $a+b$ and the right side by
+$1-l+(b-a)\overline{\sqrt u}$, since $|t|\le\sqrt u$.
+Here and below an overline gives an upper bound.
+The ordinary rows start with the last $k$ ranks equally weighted,
+$k=1,2,3$, using the tilt $(3/50)(\Delta_{13}+\Delta_{23})(e_4-e_3)$
+for $k=2$. They are computed by \cite[Section~3]{threshold}.
+Write $\mathcal H$ for its nonnegative determinant correction
+\[
+ (4-8L)\one\tr\adj(I+\Delta)\one-4\det(I+\Delta).
+\]
+We use the same degree-six polynomial for $\sqrt2 f_j\tr B_0\omega$,
+tail bounds $U_6,V_6$ evaluated at $n$, and six draws with probabilities
+$\pi_e=\Delta_e/S$ for the edges in order $12,13,14,23,24,34$
+and $\pi_7=1-s/S$. For counts $m'$ write $[F]_{m'}$ for the
+conditional value of a polynomial in these probabilities, using
+$\prod_i(m'_i)_{v_i}/(6)_{\sum v_i}$ for the monomial of powers $v_i$
+with falling factorials. Maximising over all $924$ counts after
+adding nonnegative corrections bounds the uncorrected polynomial
+by expectation. Add an absolute tail bound, multiply by $-\sqrt2$
+and round down to obtain a coefficient in \eqref{flank:anchor}.
+
+\subsection{Alternating tests near the anchor plane}
+
+If $h\le .04795$ and $r\ge .3623$ then
+$r-h^2\ge .3623-.04795^2>.360$, so use
+\cite[Theorem~1]{anchors} with the four retained points in $K$.
+The first table of \grp{low} uses $n=S=S_0(L)<.30$ and the
+following bounds $M\le U$, $p\le W$.
+\[
+\begin{array}{cccc}
+\toprule
+ {}[a,b]&L&U&W\\
+\midrule
+{}[.04795,.0505]&.359749&.20&1\\
+{}[.0505,.0515]&.359540&.14&.14\\
+{}[.0515,.053]&.359390&.125&.125\\
+\bottomrule
+\end{array}
+\]
+Each $L$ is at most $.3623-b^2$. Since $M\le p\le s$, the only
+case left in the first three lines of the proposition is a large
+deficit on $[.04795,.0505]$, treated below.
+
+Put $t=\sigma v-h$, $\sigma=\pm1$, and $q_v=|X|^2+v^2$.
+Then $|v|\le\sqrt u+b<1$. Use \cite[Section~8.2]{threshold}
+to obtain
+\[
+ q_v-\sigma(a+b)v+a^2\le u+.61(b-a),\qquad q_v+Cz\le1-L .
+\]
+The second row applies to any of the anchor coefficients above.
+Use the three ordinary rows and, for a central pair whose leading
+two labels are disjoint, the untilted $k=2$ row at one end with
+the middle coefficient bounded by averaging reversed orders
+\cite[Section~4, Averaging]{threshold}. The other two
+coefficients of this row are bounded individually. In each
+calculation the available corrections, in order, are
+$\mathcal H$, then $\pi_e(U-\Delta_e)$ for the six real edges
+if $U<S$, then $\pi_i(W-p_j)$ for the three matching sums $p_j$
+and all seven types $i$ if $W<S$. The sums are ordered by the
+edges $12,13,14$. The same list will be used for a fourth
+ordinary row.
+
+Let $\omega_1,\omega_2$ be the first two ordinary choices,
+including the tilt for the second. Use the probability vector
+$(3\omega_1+22\omega_2)/25$. If $F_{kj}$ are the two truncated
+polynomials and $\mathcal Q$ is the correction list, take
+\[
+ d_j=\max_{m'}\left[
+ \frac{3F_{1j}+22F_{2j}}{25}+10^{-7}P_j\tr\mathcal Q
+ \right]_{m'}
+\]
+with the supplied nonnegative integer vector $P_j$.
+The shared count allows cancellation since both polynomials
+use the same deficits. With $a_6=\binom{1/2}{6}$ a valid tail bound is
+\[
+ |f_j|\left[
+ U_6\left(\tfrac12+\tfrac3{25}\sqrt{3/4}\right)+V_6 S/4+
+ \sqrt2\,\tfrac3{50}S\big(U_6+|a_6|S^6\big)\right].
+\]
+Indeed, average the two tail bounds and increase the factor
+$22/25$ to one on the second row's own terms. The common
+$V_6 S/4$ term has total weight one.
+
+The three records give $10,12,10$ tests, respectively.
+Use \cite[Sections~2.3--2.4]{anchors} with these new ball and
+anchor rows. At step $i$ starting from zero, take
+$\sigma=(-1)^{\mathrm{start}+i}$ and test
+$-v+c z_2+w' z_3\le D'$ on all of $K$, with $0\le2c\le w'$.
+The final two tests have $w'=0$ and their $D'$ values sum to one,
+so at least one test succeeds by the vertical width bound.
+At the first success, except at step zero, use the failure one
+step earlier, or three steps earlier for the final step.
+That failure has opposite orientation and positive $w'$.
+A single violating point fixes the witness label at its last
+rank and gives the four witness inequalities of the cited argument.
+Use the affine threshold indexed by the rank of that label,
+or the first threshold without a witness. Outside the central
+part use the leading label, switching to the witness if it ranks
+second and $z_1\le s' z_2$ for the supplied $s'\ge0$.
+For complementary central pairs test both orders with the
+strengthened row at the first point, as in \grp{verify_four.py}.
+
+\subsection{Marking a short edge}
+
+Assume $M\ge.20$. For the two remaining \grp{low} records use
+$[a,b]=[.04795,.0492],[.0492,.0505]$. Then $S_0(L)<.30$.
+For \grp{dual} we have $S_0(L)<.359$ throughout $[.0505,.08]$.
+Choose a physical edge of deficit $M$ once for the whole set.
+Any matching omitting it has sum at most $s-M<.20$, so its
+own matching is maximal and the marked edge is the larger one
+in deficit. In the notation of \cite[Sections~2.2 and~3]{threshold}
+take $(E,J,U,W)=(.20,0,.35,.35)$ if the initial $S\le.35$,
+as in both \grp{low} records, and $(.20,0,.40,.40)$ otherwise.
+In both groups $.20\le S<.40$ by the mark and the checked
+upper bound. Thus the two lower bounds
+on the marked and opposite deficits and the upper bounds on
+$M,p$ all hold. The matching reduction of $S$ in
+\cite[Section~2.2]{threshold} is allowed with this $W$.
+Use the resulting $S,n$ for the marked rows and for their
+fifth-ball estimates in \grp{constraints}. Keep the initial bounds
+for the ordinary and direct rows.
+
+For each position of the marked edge use the ten rows of
+\grp{constraints} in \grp{threshold.py}. In zero-based order
+these are $q\le u$, the three ordinary anchor rows, the direct
+fifth-ball row, three marked anchor rows, the exchanged-rank
+row, and an interpolated fifth-ball row. Retain $t\ge m-1$.
+The marked rows use the corrections for $E$ and maximality of
+the matching in \cite[Section~3]{threshold}. The exchanged row
+has coefficients $(c'_1,c'_2,c'_2-1.061)$ from the first marked
+row with ranks $3,4$ exchanged, by the final paragraph of that
+section since $r-h^2\le3/8$.
+
+Here are the precise fifth-ball estimates used in these rows and
+below. Put $F_j=A^{-1}f_j$, $V_j=2f_j\tr Y=\sqrt2 F_j\tr w$.
+Write $C$ for the ordinary $k=1$ coefficients,
+$c_1=\overline{\sqrt3}\,\overline{\sqrt{u-m^2}}$.
+Both fifth-ball rows have the form
+\[
+ q-2mt-\sum_j c_j z_j\le1-l.
+\]
+Use the direct estimate of \cite[Section~5, Direct row]{threshold},
+including the contraction refinement only when
+$nD(H)<1$ and $g_0(1+m/b)-1>0$. Separately, the weight
+$\beta=(m+h)/(T+h)\in(0,1]$ on the fifth ball and $1-\beta$ on
+the first anchor ball give the interpolated row if
+\begin{equation}\label{flank:interp}
+ c_j\ge\beta(V_j+C_j)-C_j .
+\end{equation}
+The verifier checks $C_1\ge-c_1$, $C_2,C_3\ge0$, so the first
+bound follows from $V_1\le c_1$. For the others start with the
+free multiplier bounds of \cite[Section~5]{threshold}.
+Combine estimates componentwise only within \eqref{flank:interp}.
+
+\begin{itemize}
+\item For $S\le.35$ use \grp{matching}. For gap three, the
+incident-edge cap of \cite[Section~6]{threshold} is
+$\min(U,S-J)$ if the mark contains rank four and $\min(U,S-E)$
+otherwise. Indeed all these edges exclude the edge carrying
+the subtracted lower bound. Apply the specified-edge estimates
+of \cite[Section~7]{threshold} with $t'=.20$ for gap two and,
+if the mark contains rank four, also for gap three.
+The verifier checks the positive denominators and multiplier
+conditions there, in particular $g_0(1+m/b)-1>t'$ and
+$(1+D(H))(S-t')<1$ for the specified-edge calculation.
+\item Above $.35$ use \grp{concentration}. Refine gap three by
+\cite[Section~6, Concentration of the fifth column]{threshold},
+which only needs $0<n\le S<1$, $D(T)>0$ and the entry estimates
+there with $c>0$, $K_0>cS$, checked with the current parameters.
+\end{itemize}
+
+For a \grp{dual} record with its special flag set, return to the
+initial $S$, which is at most $.35$.
+When the mark is at ranks one and two we may use just this position's
+second-gap bound from \cite[Section~7, final paragraph]{threshold}.
+Put $\delta=.20$, $A'=(1-S)/(1-\delta^2)>0$ and
+$R_S=(1-S)^{-1/2}-1-S/2$. The bound for the first two entries
+of $F_2$ is
+\[
+ E'=\tfrac12-\delta/8+(S-\delta)/4+
+ \frac{3R_S}{4S}\left(\delta/2+(S-\delta)/\sqrt2\right).
+\]
+The other two entries are negative, and
+$A'(w_1+w_2)\le U_*\le d-\delta A'(w_1+w_2)$, since
+$A'\le\bar\alpha_i\le1-\delta A'$ at both endpoints.
+Thus put
+\[
+ Z(T)=[\min\{D(T),U_+(T)/A',(D(T)-U_-(T))/(\delta A')\}]_+
+\]
+and decrease $c_2$ by taking its minimum with
+\[
+ \max_{m\le T\le H}
+ \left\{\frac{m+b}{T+b}\big(\overline{\sqrt2}\,E' Z(T)+C_2\big)-C_2\right\}.
+\]
+Here $[x]_+=\max(x,0)$ and $\beta\le(m+b)/(T+b)$.
+Test the endpoints and all crossings of the three affine functions.
+Between crossings the numerator is convex, so comparison with a
+constant times the positive denominator reduces to the endpoints.
+
+\paragraph{Support planes for the middle heights.}
+The two marked \grp{low} records use the seven relaxed anchor rows.
+In \grp{dual}, instead, average each exact-height
+\eqref{flank:anchor} with $q\le r$ to obtain seven further
+constraints. For the original and the averaged rows we have
+\[
+ q+\gamma Cz+2\gamma ht\le B,\qquad
+ (\gamma,B)=(1,1-l)\ \text{or}\ (1/2,1/2),
+\]
+where $C$ now denotes the corresponding row.
+At a trial point $y$ with original height $t_y$, use
+$h_0=a$ if $t_y\ge0$ and $h_0=b$ otherwise. For the affine
+tangent $q_y$ at $y$ add the half-space
+\[
+ q_y+\gamma Cz+2\gamma h_0 t\le B+\gamma^2(b-a)^2 .
+\]
+Indeed $q-q_y\ge(t-t_y)^2$ and
+\[
+ (t-t_y)^2+2\gamma(h-h_0)t
+ \ge2\gamma(h-h_0)t_y-\gamma^2(h-h_0)^2
+ \ge-\gamma^2(b-a)^2.
+\]
+The choice of endpoint is specific to this tangent. Under
+reflection use the sign before reflection and reflect the
+height coefficient. The enclosing and both fifth-ball rows
+retain their usual tangents.
+
+\paragraph{Partition for both marked cases.}
+Apply the width cut $(D',a_1,a_2,a_3)$ and the marked-edge rule
+of \cite[Section~8]{threshold}. Take $v=t$ if
+$-t-\sum a_jz_j\le D'$ throughout $K$. Otherwise take $v=-t$,
+using throughout
+\[
+ t+\sum a_jz_j\le
+ \overline{\sqrt{1+a_1^2+(a_2-a_1)^2+(a_3-a_2)^2+a_3^2}}-D'
+\]
+by contraction under sorting and diameter one. Use the central
+threshold for the position of the mark. For a peripheral point
+let rank $j$ be the partner of rank four in the marked matching.
+Use the physical label at $j$ if
+$X_1-X_j\le d_3z_3-d_2z_2-d_t v$, and the leading label otherwise.
+The comparisons between regions from \grp{shapes} include all permutations taking
+one marked position to the other and, on the periphery, matching
+the selected labels.
+
+\subsection{Joint use of two balls at larger heights}
+
+Use the \grp{high} boxes with $[l,u]=[.362,.3625]$,
+$.08\le a<b\le .1322$. Retain the enclosing row, three ordinary
+relaxed anchor rows, $t\ge m-1$, the direct fifth-ball row and
+the interpolated row with the concentration refinement.
+The concentration calculation applies for $S<1$ with the same
+checks as above. We give two further rows. In this subsection
+$k$ denotes the multiplier for a second use of an anchor row.
+The parameters are
+\[
+ (k,\tau,\delta)=
+ \begin{cases}
+ (23/20,.05,.04)&a<.082,\\
+ (6/5,.06,.035)&a\ge.082 .
+ \end{cases}
+\]
+
+\paragraph{Two tilts.}
+For the first new row in \eqref{flank:anchor} use
+\[
+ \omega=(e_3+e_4)/2+
+ [\tau(\Delta_{13}+\Delta_{23})-\delta(\Delta_{14}+\Delta_{24})]
+ (e_4-e_3).
+\]
+The bracket has modulus at most $S\max(\tau,\delta)<1/2$.
+In the degree-six calculation take the untilted average once
+and add the two tilt terms, the second obtained by exchanging
+ranks $3,4$. This exchanges counts $13,14$ and $23,24$,
+reverses $e_4-e_3$, fixes $f_1,f_2$ and takes $f_3$ to $f_2-f_3$.
+The same tail estimate as for two anchors applies with tilt rate
+$\max(\tau,\delta)$, by combining the scalars on the common
+matrix tail first. The corrections are $\pi_i\mathcal H$
+for all seven types. For a degree-$j$ term of $\mathcal H$
+remove one draw of type $i$, multiply its remaining falling
+factorial numerator by $m'_i$, and divide by $(6)_{j+1}$,
+using zero when $m'_i=0$. A null draw can fill the vacated slot
+in a six-draw table since $\mathcal H$ contains no null variable.
+The degree is at most five after this multiplication.
+Use the relaxed height term in the resulting row.
+
+\paragraph{Combining the lowest anchor and the omitted contact.}
+Let $\mathcal C_j=-2f_j\tr B_0 e_4$ and let $C_j\le\mathcal C_j$
+again denote the ordinary first-row bounds. Seek constants $E_j$
+satisfying
+\begin{equation}\label{flank:joint}
+ \beta(V_j+\mathcal C_j)-\mathcal C_j-k(\mathcal C_j-C_j)\le E_j .
+\end{equation}
+For $j=1$ use $E_1=c_1$, by \eqref{flank:interp} and $\beta\le1$.
+Use the exact anchor coefficients in the interpolation and add
+$k$ times that same anchor row, relaxing only the latter's height
+term. Then \eqref{flank:joint} gives
+\begin{multline*}
+ (1+k)q+\big(k(a+b)-2m\big)t+\sum_j(kC_j-E_j)z_j\\
+ \le (1+k)(1-l)+k(b-a)\overline{\sqrt u}.
+\end{multline*}
+Divide by $1+k$ for the verifier. The $E_j$ here apply only in
+this combined inequality. The extra term in \eqref{flank:joint}
+allows us to exploit a stronger lower bound on $\mathcal C_3$
+when the incident deficits are dispersed.
+
+More precisely, put $\tau_i=\Delta_{i4}$ for $i=1,2,3$,
+$R=\sum_i\tau_i$. The function \grp{coeff} produces four bounds
+\begin{equation}\label{flank:planes}
+ \mathcal C_3\ge C_0+A_0(S-R)+B_0'\left(R-\sum_i\tau_i^2/S\right).
+\end{equation}
+Take $A_0,B_0'$ to be $S(A',B')/100$ rounded down to mesh $10^{-8}$
+and $\gamma=H_0/1000$ for
+\[
+ (A',B',H_0)=(17,8,46),\ (2,28,\lfloor25+145S\rfloor),\
+ (17,8,0),\ (0,25,0).
+\]
+In the polynomial calculation for $\omega=e_4$ and gap three, add
+\[
+ \frac{\gamma\mathcal H+A_0(S-R)+B_0'(R-\sum_i\tau_i^2/S)}
+ {\underline{\sqrt2}}
+\]
+where the denominator is a positive lower bound. The last two
+quantities multiplying $A_0,B_0'$ are nonnegative, with conditional
+values $S(6-\sum_i m'_{i4})/6$ and
+$S\sum_i m'_{i4}(6-m'_{i4})/(6)_2$, respectively. The usual
+maximisation, tail and conversion yield $C_0$.
+Moving the corrections to the other side proves
+\eqref{flank:planes} since $\sqrt2/\underline{\sqrt2}\ge1$.
+
+\paragraph{Bounding two projections.}
+Put $a_i=\lambda_i/\mu-1\ge0$. The weight equations give
+\begin{equation}\label{flank:weights}
+ d=\sum_{i=1}^4(1+a_i)w_i,\qquad
+ a_i+w_i+\sum_{\nu=1}^4\Delta_{i\nu}(1+a_\nu)=d .
+\end{equation}
+In particular $a_i\le d$, $w_i+r_i\le d$.
+Use the entry estimate at the start of \cite[Section~6]{threshold},
+permuted to any rank $p'$. Explicitly put
+\begin{align*}
+ B_*'&=\underline{(1+S/2)^{-1/2}},\quad K_0=1/2-B_*'/4,\quad
+ J=\frac{\overline{(1-S)^{-1/2}}-1-S/2}{2S^2},\\
+ c&=(B_*')^3/8-S[3J/8-3(B_*')^5/32]_+,\qquad
+ F^{(p')}=-A^{-1}Pe_{p'} .
+\end{align*}
+The estimate reads
+\begin{align*}
+ F^{(p')}_i&\le K_0+\Delta_{ip'}/4+J\Delta_{ip'}^2
+       -c(r_i+r_{p'}-2\Delta_{ip'})\quad(i\ne p'),\\
+ F^{(p')}_{p'}&\le-\frac3{4\sqrt{1+S}} .
+\end{align*}
+The verifier checks $c,J>0$, $K_0>cS$ and
+$3/(4\sqrt{1+S})>\max(.55,K_0+S/4+JS^2)$.
+
+For $j=3$ use $F_3=F^{(4)}$, $I=\{1,2,3\}$ and the preceding
+$\tau_i,R$, with $(K',c')=(K_0,c)$. For $j=2$ use
+$F_2=F^{(3)}+F^{(4)}$, $I=\{1,2\}$, $\tau_i=\Delta_{i3}+\Delta_{i4}$,
+$R=S$ and $(K',c')=(2K_0-cs_0,0)$. In both cases
+\begin{equation}\label{flank:entries}
+ \sum_{i\in I}\tau_i\le R\le S,\qquad
+ (F_j)_i\le K'-c'R+(1/4+c'+J\tau_i)\tau_i\quad(i\in I).
+\end{equation}
+Indeed $r_i\ge\tau_i$ in the first case. In the second,
+the two expressions multiplying $-c$ sum to
+$s+\Delta_{12}+\Delta_{34}\ge s_0$ and
+$\Delta_{i3}^2+\Delta_{i4}^2\le\tau_i^2$.
+Outside $I$ the components are nonpositive by the checks above,
+and at most $-.55$ for $j=3$.
+
+Fix a closed rectangle
+$R_-\le R\le R_+$, $x\le\xi=\max_{i\in I}\tau_i\le X'$
+with $0\le x\le X'\le R_+\le S$.
+For $j=2$ take $R_-=R_+=S$.
+For all $p'\notin I$ we have $\bar\alpha_{p'}\ge A_*$ where
+\[
+ A_*=\begin{cases}
+ 1-R_++(1-S)\big(x^2+[R_--X']_+^2/2\big)&j=3,\\
+ (1-S)/(1-S^2/3)&j=2 .
+ \end{cases}
+\]
+Indeed $1-r_i\le\bar\alpha_i\le1$ by its defining equation.
+Using $\bar\alpha_i\le1-\Delta_{ip'}\bar\alpha_{p'}$ in that
+equation gives
+$\bar\alpha_{p'}\ge1-r_{p'}+\bar\alpha_{p'}\sum_i\Delta_{ip'}^2$.
+For $j=3$ use $\bar\alpha_4\ge1-S$ and bound the squares of
+the two smaller entries by Cauchy--Schwarz from below.
+For $j=2$ use $\sum_i\Delta_{ip'}^2\ge r_{p'}^2/3$ and the
+decrease of $(1-z)/(1-z^2/3)$ on $[0,S]$.
+Consequently $\bar\alpha_i\le1-A_*\tau_i$ on $I$.
+
+For this gap put $C=C_j$ and let $L'$ start at $C>0$.
+For gap three increase it by taking the maximum also over the
+four right sides in \eqref{flank:planes}, replacing $S-R$
+by $S-R_+$ and $R-\sum_i\tau_i^2/S$ by
+\[
+ \left[R_- -
+ \min\{R_+X',(X')^2+(R_+-x)^2\}/S\right]_+ .
+\]
+Both replacements are lower bounds, the second by separating
+a largest entry or using $\tau_i^2\le X'\tau_i$.
+Then $C\le L'\le\mathcal C_j$. For a nonnegative upper bound
+$W(T)$ on $V_j$, it suffices for \eqref{flank:joint} to check
+\begin{equation}\label{flank:cap}
+ \frac{m+b}{T+b}(W(T)+L')-L'-k(L'-C)\le E_j ,
+\end{equation}
+since the slope in $\mathcal C_j$ is $\beta-1-k\le0$. After
+bounding $V_j$ by $W(T)$, the factor $W(T)+L'$ is nonnegative,
+so we can increase $\beta$ to $(m+b)/(T+b)$.
+
+On a closed subinterval of $[m,H]$ let $\widehat D$ interpolate
+the two endpoint values of $D(T)$ rounded up, and let $\widehat U$
+interpolate those of $U_-(T)$ rounded down.
+Then $d\le\widehat D$ and $U_*\ge\widehat U$ by affinity.
+If $\widehat D$ at the right endpoint is less than $x$, the
+interval is impossible since $\tau_i\le r_i\le d$.
+The norm bound $W(T)=2|f_j|\sqrt{[u-T^2]_+}$ can be tested
+at the left endpoint alone by monotonicity. Otherwise we use
+one of the following two bounds on $F_j\tr w$, taking the
+positive part and multiplying by $\sqrt2$ for $W(T)$.
+Each bound with a fixed multiplier on the subinterval is a
+maximum of affine functions of $T$. Thus \eqref{flank:cap},
+after multiplication by $T+b>0$, need only be tested at
+the endpoints.
+
+\paragraph{Keeping the position of the largest entry.}
+Here $b_1,b_2$ denote scalar bounds and $z$ a scalar weight.
+Put $B_*=K'-c'R_->0$, $Y'=\min(X',R_+-x)$ and choose $\eta\ge0$.
+Set
+\[
+ b^{+}(z)=B_*+\eta+[(1/4+c'+Jz-\eta A_*)z]_+,\qquad
+ b_1=b^{+}(X'),\quad b_2=b^{+}(Y').
+\]
+Choose $i\in I$ with $\tau_i=\xi$, and put $z=w_i$.
+The entries of $F_j+\eta\bar\alpha$ are at most $b_1$ at $i$,
+$b_2$ on $I\setminus\{i\}$ and $\eta$ elsewhere.
+Indeed the quadratic in \eqref{flank:entries} after adding the
+bound on $\eta\bar\alpha_i$ is convex on each of $[0,X']$ and
+$[0,Y']$, so the upper bounds come from their endpoints.
+For $\nu\in I\setminus\{i\}$ this uses
+$\tau_\nu\le\min(\xi,R-\xi)\le Y'$.
+In particular $b_1\ge b_2\ge\eta$.
+
+We have $0\le z\le d-\xi\le\widehat D-x$. For
+$\nu\in I\setminus\{i\}$ no edge counted in $\tau_i$ meets $\nu$,
+so $r_\nu\le S-\xi$. Also $w_\nu\le d-z$.
+Thus \eqref{flank:weights} gives $a_\nu\ge[z-Z]_+$ for
+$Z=(1+\widehat D)(S-x)$. Using
+$\sum_{\nu\ne i}(1+a_\nu)w_\nu\le\widehat D-z$ yields
+\begin{equation}\label{flank:pos}
+ F_j\tr w\le b_1z+(\widehat D-z)
+ \max\left\{\eta,\frac{b_2}{1+[z-Z]_+}\right\}-\eta\widehat U .
+\end{equation}
+
+We may always use $b_1\widehat D-(b_1-b_2)x-\eta\widehat U$
+by bounding the maximum by $b_2$.
+If $\Gamma>0$ is a lower bound on $\widehat D-X'-Z$, we may
+improve this. The latter difference increases with $\widehat D$
+since $S-x<1$, so use the left endpoint. Now $Z<\widehat D-x$.
+The right side of \eqref{flank:pos} is nondecreasing up to $Z$,
+then convex on $[Z,\widehat D-x]$ since
+$(\widehat D-z)/(1+z-Z)=(1+\widehat D-Z)/(1+z-Z)-1$.
+Taking the two endpoints gives the bound
+\[
+ \max\left\{
+ b_2\widehat D+(b_1-b_2)Z,\quad
+ b_1\widehat D-\left(b_1-
+ \max\{\eta,b_2/(1+\Gamma)\}\right)x
+ \right\}-\eta\widehat U .
+\]
+
+\paragraph{An alternative for gap three.}
+Use $d_-$ from the lower bound on $d$ at the left endpoint,
+rounded down, and $d_+$ from $\widehat D$ at the right endpoint.
+For distinct $i,\nu\in I$ set $\delta=\Delta_{i\nu}\le S-R_-$.
+Adding the two row equations in \eqref{flank:weights}, keep the
+common edge with factor $2+a_i+a_\nu$ and bound the remaining
+incident mass by $S-\delta$. Since $w_i+w_\nu\le d$, this gives
+\[
+ (1+\delta)(a_i+a_\nu)\ge d-(1+d)S+(d-1)\delta .
+\]
+The right side increases in $d$, so $a_i+a_\nu\ge P_*$ with
+\[
+ P_*=\left[\frac{d_--(1+d_-)S+\min(0,d_--1)(S-R_-)}
+ {1+S-R_-}\right]_+ .
+\]
+When $P_*>0$ set $\epsilon=d-\sum_{i\in I}w_i$. We claim
+\begin{equation}\label{flank:slack}
+ \epsilon\ge\rho\sum_{i\in I}w_i\tau_i,\qquad
+ \rho=\frac{P_*}{d_+(1+P_*)+X'} .
+\end{equation}
+Indeed choose $i$ minimising $a_i$ on $I$, and put
+$z=w_i$, $y=\sum_{\nu\in I\setminus\{i\}}w_\nu$.
+We have
+$\epsilon\ge\sum_{\nu\in I}a_\nu w_\nu\ge P_*\min(y,(z+y)/2)$.
+If $a_i\ge P_*/2$ this is immediate. Otherwise minimise
+$a_i z+(P_*-a_i)y$ on $0\le a_i\le P_*/2$ at an endpoint.
+For $y\le z$ use $\tau_i\le d-z=\epsilon+y$ to get
+\[
+ \sum_{\nu\in I}w_\nu\tau_\nu
+ \le d_+\epsilon+(d_++X')y\le\epsilon/\rho .
+\]
+For $y>z$ the sum is at most $\min(X',d_+)(z+y)$,
+hence at most $(X'+d_+)\epsilon/P_*\le\epsilon/\rho$.
+This proves \eqref{flank:slack}.
+
+Take $0\le\eta\le.55$ so $(F_3)_4+\eta\bar\alpha_4\le0$.
+Apply \eqref{flank:entries} to the other three terms of
+$(F_3+\eta\bar\alpha)\tr w$, writing their constant contribution
+as $(B_*+\eta)(d-\epsilon)$. Substituting
+\eqref{flank:slack} for the deduction and using
+$\sum_{i\in I}w_i\tau_i\le X'\widehat D$ gives
+\begin{align*}
+ F_3\tr w&\le b_*\widehat D-\eta\widehat U,\\
+ b_*&=B_*+\eta+
+ [(1/4+c'+JX'-\eta A_*-(B_*+\eta)\rho)X']_+ .
+\end{align*}
+
+\paragraph{Subdivision and rounding.}
+The function \grp{setup} uses endpoints $m+i/1000$ for
+\[
+ i=0,2,\ldots,44,\quad 50,60,\ldots,120,\quad
+ 135,150,\ldots,195,\quad 300,
+\]
+stopping at $H$ and checking it was reached. For gap two start
+at $\{S\}\times[0,S]$ in $(R,\xi)$ and for gap three at $[0,S]^2$.
+In the latter case intersect with the bounds implied by
+$R/3\le\xi\le R$, rounding $R_-/3$ down. If the rectangle has
+not passed on every $T$ interval, bisect each varying coordinate
+at the grid midpoint rounded down, retaining both closed halves.
+At depth ten an unresolved rectangle fails verification. For \eqref{flank:pos} the multiplier
+list is $0,.12,.17,.20,.25,.32,.42,.55,.72$. For the alternative
+the verifier chooses one value clipped to $[0,.55]$.
+Only the use of a common value at both endpoints of the given
+interval matters. The choices may differ between gaps since
+\eqref{flank:joint} holds for each gap throughout the box.
+
+The grid of \grp{check} has mesh $10^{-8}$. The constants $S,C,k$
+are on this grid. Round $K',J$ up and $c'$ down in
+\eqref{flank:entries}, which is safe since $\tau_i-R\le0$.
+Compute $B_*$ upwards, $A_*,L'$ downwards and $b_1,b_2$ upwards,
+retaining $b_1\ge b_2\ge\eta$ whenever used.
+The verifier checks $A_*,B_*,C>0$. Compute $\Gamma$ downwards from
+the rounded $\widehat D$ at the left endpoint, so the test uses
+the same affine upper bound throughout. Round $P_*,\rho$ down,
+using the positive denominator $d_+(1+P_*)+X'$ rounded up.
+For each endpoint, round $b_2/(1+\Gamma)$, the upper bounds on
+$F_j\tr w$, the norm bound and $(m+b)/(T+b)$ upwards.
+The square root factor after the positive part is $1.41421357>\sqrt2$.
+In \eqref{flank:cap} round the product with $W(T)+L'$ upwards
+and the subtracted product $k(L'-C)$ downwards.
+
+For \grp{high} use $v=t$ with a single central threshold per box
+and the leading label on the periphery. By rearrangement the
+largest distance for given sorted coordinates is bounded by
+reversing all ranks for the central comparison, or fixing the
+first rank and reversing the other three for a peripheral one.
+
+\subsection{The three certificate tables}
+
+Run \grp{python -I -B flanks.py} beside the companion checkers.
+The keys in \grp{flanks.json} are the group names in
+Proposition~\ref{flank:prop}. Geometric parameters have unit
+$10^{-8}$ and the nonnegative integer multipliers in the file
+have unit $10^{-7}$. Square roots for the polynomial rule use
+outward bounds on mesh $2^{-48}$ and geometric square roots
+use mesh $10^{-12}$ as in \cite[Section~10]{threshold}.
+A box lists the two endpoints in each of $r,h,T$ in that order.
+All thresholds list the three coefficients followed by the
+constant. For a chosen orientation and a threshold $\theta$ the
+central rule is $v\ge\theta_1z_1+\theta_2z_2+\theta_3z_3+\theta_4$.
+Use both closed sides of every cut in distance comparisons.
+
+\begin{itemize}
+\item In \grp{low} the first table lists $a,b,L,U,W,u$, the
+ordinary and complementary multiplier tables, the three mixed
+multiplier vectors, the starting bit and the test sequence.
+Each step lists four thresholds and $(s',w',c,D')$.
+The two marked records in the second table give the box,
+$(E,J,U,W)$, the ordinary and marked multipliers, the width cut
+and the two orientation records. Each orientation gives six
+thresholds in edge order and the triple $(d_t,d_2,d_3)$.
+\item For \grp{dual} filter \grp{lower_ends} in \grp{threshold.json}
+in its original order. Keep records tagged \grp{dual} and also
+those tagged \grp{marked} with $E=.20$ and $a<.08$.
+Use only the height endpoints and both multiplier tables of
+these $34$ records. Each new entry gives the zero-based index,
+a subdivision code, a special flag and $58$ integers. Code zero
+uses the whole interval. Codes one and two use the lower and upper
+halves at the integer midpoint rounded down, both for index $31$.
+The special flag is set for indices $5,31$. The test $S>.35$
+uses the new box and selects indices $29,32,33$, independently
+of the source tags. The integers give a
+four-entry width cut followed by two orientation records in the
+same order as above, positive first. The $35$ resulting closed
+intervals after sorting join end to end from $.0505$ to $.08$.
+\item The \grp{high} records give the box, ordinary multipliers,
+three vectors of seven multipliers for the two tilts,
+$(E_2,E_3)$ of \eqref{flank:joint}, and one threshold.
+Their height intervals join end to end from $.08$ to $.1322$.
+\end{itemize}
+
+Throughout $|X|^2\ge3z_j^2/4$ and $|X|^2\le u$,
+so the gaps and the chosen vertical coordinate lie in $[-1,1]$.
+The half-spaces above therefore admit the outward rounding of
+\cite[Section~9]{threshold}. Its integer vertex comparison gives
+the following maxima of squared-distance numerators.
+\[
+\begin{array}{lrr}
+\toprule
+ \text{Group}&\text{Records}&\text{Numerator}\\
+\midrule
+ \grp{low}&5&72057539883028108\\
+ \grp{dual}&35&72057576805174480\\
+ \grp{high}&69&72057466427633036\\
+\bottomrule
+\end{array}
+\]
+Each is below the common denominator $2^{56}=72057594037927936$.
+These finite bounds hold for every same-part pair, hence also
+for the supremum of squared distances in each nonempty part.
+This proves Proposition~\ref{flank:prop}.
+
+\section{The middle strip}\label{mid:sec}
+
+\begin{proposition}\label{mid:prop}
+In the five-contact setting of Section~1 let
+$.3624\le r\le .3625$, $.0505\le h\le .08$ and $M\le .20$.
+Suppose also that $p\ge .14$ if $h\le .0515$ and $p\ge .125$
+if $.0515<h<.053$. Then $K$ has a strict partition.
+\end{proposition}
+
+We first eliminate a small range of fifth-contact heights using
+the poles. In the remaining range we distinguish two ways the
+marked edge can meet the leading ranks. They have different
+effects on the variance in the projection bound.
+
+\subsection{The cover}
+Choose a perfect matching with maximum sum $p$ for the whole of
+$K$. Denote its deficits by $x\ge y$ and mark the edge with
+deficit $x$, breaking ties once. Set $l=.3624$, $u=.3625$.
+For $a\le h\le b$ in the middle strip we have
+$L=l-b^2\ge .356>1/3$. As in Section~\ref{flank:sec},
+\[
+ s_0=16(3/8-u+a^2)\le s=\sum_{i<j\le4}\Delta_{ij}
+ \le S_0(.356)=\frac{16\cdot .019}{1-8\cdot .019}<.36,
+ \qquad s/3\le p\le s.
+\]
+Each record imposes the restrictions
+\[
+ h\in[a,b],\qquad x\ge E>0,\qquad y\ge J\ge0,\qquad
+ M\le U,\qquad P_0\le p\le W_0 .
+\]
+We take these restrictions from the 436 records of
+\grp{lower_layers} in \grp{threshold.json}. Records 241 and 372
+(numbering from zero) each split into three equal height intervals
+up to rounding the two internal endpoints down in units of
+$10^{-8}$. This gives 440 records.
+
+Split the height axis at all endpoints and at $.0515,.053$.
+For each resulting closed interval $[\alpha,\beta]$ start the
+$p$ range at $16(3/8-u+\alpha^2)/3$, rounded down in units
+of $10^{-8}$. Raise this start to at least $.14$ when
+$\beta\le .0515$, and to at least $.125$ when
+$.0515<\beta\le .053$. At $h=.053$ use the interval on the right.
+The upper endpoint is $.36$. Retain records spanning
+$[\alpha,\beta]$ and cut the $p$ range at every $P_0$ and
+effective upper endpoint, the latter equal to $W_0$ if
+$U\ge .20$ and $\min(U,W_0)$ otherwise.
+On a closed subinterval $[p_-,p_+]$ use records spanning it.
+Then $M\le\min(.20,p)\le U$ for each such record.
+The code checks that their intervals $[J,p_- - E]$ cover
+$[\max(0,p_- -.20),p_-/2]$. Indeed the number
+$y'=\min(y,p_-/2)$ lies in the latter interval, since
+$x\le .20$. A record covering $y'$ applies to $y\ge y'$ and
+$x\ge p_- - y'$. This last inequality follows from $p\ge p_-$
+if $y'=y$, and from $x\ge p/2$ otherwise.
+The 36 height intervals give 286 subintervals in all.
+
+\paragraph{Excluding small fifth-contact heights.}
+By Proposition~\ref{pole:transfer} we can assume
+$T>m(g,h)+.13h$. Set $G=1-2l$.
+The monotonicities of \cite[Section~2.1]{threshold} apply
+since $G=.2752$, $g\ge.275$, $2h^2<g^2$, and
+$C(G,a)\le G/2+.08^2/G<1/5$. Thus $m(G,a)\le m(g,h)$.
+Replace the old intervals for $r,T$ in every record by $[l,u]$
+and $[L_T,.61]$, where
+\[
+ L_T=10^{-8}\left\lfloor10^8(m(G,a)+.13a)\right\rfloor.
+\]
+This bound depends on the lower height endpoint of the final record.
+The check reconstructs all sphere rows from the new parameters.
+
+Use \grp{parameters} as in Section~\ref{flank:sec} with this
+initial $T$ range. Hereafter $m$ alone denotes the resulting
+lower bound on $T$. Apply the matching test of
+\cite[Section~2.2]{threshold} with $p\le W_0$ to reduce the
+upper bound $S$ on $s$, replacing the row bound $n$ by
+$\min(n,S)$. Put
+\[
+ W=\min(W_0,S),\qquad P_*=\max(P_0,E+J,s_0/3).
+\]
+Each record satisfies $0<n\le S\le 2/5$ and $0<P_*\le W$.
+In particular $P_*\le p\le W$ for a matching in that record.
+
+\subsection{Two bounds for complementary projections}
+
+Set $F=P\Delta P$ and $f=f_2$. In the frame of
+Section~\ref{sec:engine} the equally weighted last two anchors
+give a row of \eqref{flank:anchor} with exact coefficients
+\[
+ c_j=-f_j\tr(b_3+b_4),\qquad
+ -(b_3+b_4)=(Af-2A^{-1}P\Delta e)/\sqrt2 .
+\]
+For two points with complementary first two physical labels,
+the second $f$ is the negative of the first in common coordinates.
+Consequently
+\[
+ (c_2+c'_2)/2=\Lambda/\sqrt2,\qquad \Lambda=f\tr Af>0 .
+\]
+Write $p_i,d_i$ for the sums and differences on the matchings
+$12|34$, $13|24$, $14|23$, subtracting the second edge from
+the first. Take the eigenvalues of $F$ as a random variable $B$,
+weighted by the squared projections of $f$ onto the corresponding
+eigenspaces. By the matching basis and Schur complement in
+\cite[Section~4]{threshold},
+\begin{align*}
+ |B|&\le S,\qquad \mathbb E B=\xi=p_1-s/2=s/2-p_2-p_3,\\
+ \operatorname{Var} B&=\lambda=(d_2^2+d_3^2)/4,\qquad
+ s\ge s_0+(d_1^2+d_2^2+d_3^2)/(2(1+S)).
+\end{align*}
+Here $r-h^2\le u-a^2$, and $I+F$ is positive definite because
+$\|F\|\le n\le S<1$. As $\Lambda=\mathbb E\sqrt{1+B}$, for
+$-S\le V\le\xi$ we have
+\begin{equation}\label{mid:var}
+ 1+\xi-\Lambda^2=\operatorname{Var}\sqrt{1+B}
+ \le \mathbb E\frac{(B-\xi)^2}{(\sqrt{1+B}+\sqrt{1+\xi})^2}
+ \le\frac{\lambda}{(\sqrt{1-S}+\sqrt{1+V})^2}.
+\end{equation}
+The first inequality compares the squared error at the mean
+with that at $\sqrt{1+\xi}$.
+
+\paragraph{The mark lies in $12$ or $34$.}
+Here $p_1=p$. Divide $[P_*,W]$ into twelve equal closed intervals.
+For $p\in[i,k]$ use the matching test again to bound
+$s\le S_k=\grp{paircap}(S,k,L)$. Set
+\[
+ R_k=(S_k-i)_+,\qquad b_k=\min(k,R_k),\qquad
+ D_k=b_k^2+(R_k-b_k)^2,\qquad z_+=\max(z,0).
+\]
+Now $0\le p_2,p_3\le k$ and $p_2+p_3\le R_k$. Moving mass to
+the larger of the two up to $k$ maximises the sum of squares,
+so $d_2^2+d_3^2\le p_2^2+p_3^2\le D_k$. This still holds if
+$R_k>2k$, when $D_k\ge2k^2$. By \eqref{mid:var} with $V=-S$,
+\[
+ \Lambda^2\ge1+i-S_k/2-D_k/(16(1-S)).
+\]
+Use the smallest of the twelve bounds. Each is positive since
+$S_k,k\le S\le2/5$ and $D_k\le2S^2$.
+
+\paragraph{The mark crosses from the first two ranks to the last two.}
+One of $p_2,p_3$ is $p$ and the corresponding difference has
+modulus $x-y\le D'=\min(U,W-2J)$. Hence
+\[
+ \lambda\le\lambda_0=(W^2+(D')^2)/4,\qquad
+ \xi\ge V=\max\{-W,-S/2,s_0/2-2W\}.
+\]
+These three bounds for $\xi$ use respectively $2\xi=p_1-p_2-p_3$,
+$\xi=p_1-s/2$ and $\xi=s/2-p_2-p_3$.
+Let $\underline{\sqrt{\phantom x}}$ denote the downward square
+root on the $10^{-12}$ grid. Put
+\[
+ \rho=\big(\underline{\sqrt{1-S}}+\underline{\sqrt{1+V}}\big)^{-2},
+ \qquad \delta=(2E-W)_+ .
+\]
+Each record verifies $\rho\le1/(1+S)$. Using \eqref{mid:var}
+directly and then with the Schur complement bound on $s$, we get
+\[
+ \Lambda^2\ge\max\left\{1+V-\rho\lambda_0,\
+ 1+s_0/2-2W+\frac{\delta^2}{4}\left(\frac1{1+S}-\rho\right)\right\}.
+\]
+Indeed $\sum d_j^2\ge4\lambda$ and $\sum d_j^2\ge(x-y)^2\ge\delta^2$.
+The second entry is positive since $W\le2/5$.
+
+\subsection{From a mean to a distance bound}
+
+Take the downward square root of the appropriate bound and
+divide by an upper approximation to $\sqrt2$.
+For the marked positions $i=0,\ldots,5$ in the order
+$12,13,14,23,24,34$, let $m_i$ be the larger of this result
+and the mean bound from \cite[Section~4, Several thresholds]{threshold}
+recomputed on the new box. For the latter bound we retain the lower
+limit $\max(P_0,E+J)$. Both members of a complementary pair have the
+same $m_i$, since their marked positions are either $0,5$ in
+some order or both crossing. Thus $2m_i\le c_2+c'_2$.
+
+Write $F_i$ for the list of sphere rows from \grp{constraints}
+for position $i$. For $i=0,5$ take
+$\eta_i=(F_i[6,1]-F_{5-i}[6,1])/2$ using zero-based indices,
+and take $\eta_i=0$ otherwise. Only the cancellation
+$\eta_i+\eta_{i'}=0$ between complementary points matters.
+For $N$ levels with spacing $\gamma>0$ set
+\[
+ t_i(k)=m_i+\eta_i+(k-(N+1)/2)\gamma,\qquad 1\le k\le N.
+\]
+A point qualifies at level $k>0$ if $c_2\ge t_i(k)$.
+The degree-six rule for $f_j-f/2$ and the untilted average of the
+last two ranks gives $D_{ij}\le c_j-c_2/2$ for $j=1,3$ as in
+\cite[Sections~3--4]{threshold}. Use the marked and opposite
+edge restrictions, the three matching bounds $W_0$, and maximality
+of the marked matching. Therefore the anchor row with coefficients
+\[
+ (D_{i1}+t_i(k)/2,\ t_i(k),\ D_{i3}+t_i(k)/2)
+\]
+is valid. Starting with \grp{threshold.grid}, \grp{middle.grid}
+adds the positive part of the improvement in the middle entry times
+$(1/2,1,1/2)$.
+
+All points qualify at level zero with no extra row. In a
+complementary pair take the first point at its highest qualifying
+level $k$. If $k<N$ then $c_2<t_i(k+1)$ implies
+$c'_2>2m_i-t_i(k+1)=t_{i'}(N-k)$. For $k=N$ use zero for the
+second. Thus only level sums $N$ need testing for these pairs.
+Other pairs use two zero levels.
+
+\paragraph{A translated supporting plane.}
+All records use $v=t+c$ with $c=h-a\in[0,d]$ and $d=b-a$,
+the same translation for all points. For the enclosing, anchor
+and fifth balls use \cite[Sections~3, 5--8]{threshold} with
+the updated $m\le T$, $s\le S$, row bound $n$ and $r-h^2\ge L$.
+Specifically, \grp{constraints} uses ordinary, marked and
+exchanged-rank anchor rows, the direct fifth-ball row and its
+interpolated form. It checks the signs for interpolation.
+If $S\le7/20$ it can also use the specified-edge bounds and
+the selected balance bounds, with $0<W_0\le S\le7/20$ checked
+where balance is used. For $S>7/20$ neither enhancement is used.
+The three anchor rows at indices $1,2,3$ and the four at $5$ through
+$8$ now use
+\[
+ q_v+2av+Cz\le1-l+b^2-a^2,\qquad q_v=|X|^2+v^2,
+\]
+by substituting $t=v-c$ in \eqref{flank:anchor}. This also applies
+to any positive-level anchor row.
+
+Let $C$ be the horizontal coefficients at index 5. Average its
+anchor inequality with $q\le r$ \emph{before} relaxing them.
+Then
+\[
+ q_v+av+Cz/2-1/2\le(a+v)c.
+\]
+Use this average at index 10. When the test height $v_0\ge-a$
+we retain the translated tangent from \cite[Section~8.2]{threshold},
+as we do throughout for indices $0,4,9$. When $v_0<-a$ take
+the first-order expansion of
+\[
+ F=q_v+av+Cz/2-1/2-d^2/4
+\]
+at $(X_0,v_0)$. At any true point this expansion is
+\begin{align*}
+ F-|X-X_0|^2-(v-v_0)^2
+ &\le(a+v_0)c+(v-v_0)c-(v-v_0)^2-d^2/4\\
+ &\le(a+v_0)c+(c^2-d^2)/4\le0 .
+\end{align*}
+Thus the plane is valid even though $F\le0$ need not hold
+throughout the region. The test concerns $v_0$ alone.
+
+\paragraph{Assignment and verification.}
+Use the central part $v\ge\theta_i\cdot(z_1,z_2,z_3,1)$.
+For other points let $j$ be the partner of rank four in the
+marked matching. Use the physical label at rank $j$ if
+$X_1-X_j\le D_3z_3-D_2z_2$, and the label at rank one otherwise.
+Here $(0,D_2,D_3)$ are the last three parameters of the record.
+Enumerate all permutations preserving the unordered mark,
+requiring equal assigned labels in peripheral comparisons.
+For the central part use the level rule above. Interchanging
+points inverts a rank permutation, so unordered comparisons suffice.
+The bounds $0\le z_j\le1$ and $m-1\le v\le\sqrt u+d<1$
+allow the clipping of Section~\ref{sec:engine}.
+
+Record fields are as in \grp{lower_layers} of \cite{threshold}.
+Replace $N=3$ by $N=5$ with spacing $.00225$, retaining other
+values by default. The 80 keys of \grp{middle.json} refer to the
+original zero-based record numbers. Each entry supplies
+$[N,G',d_0,\ldots,d_5,e']$, with omitted $e'$ taken as zero,
+or a list of three such entries for a split record in increasing
+height order. Override $N$, take $\gamma=10^{-8}G'$ and add
+$10^{-8}(e',0,0,d_i)$ to $\theta_i$. Ignore the old translation
+flag. The test uses $57\,392$ central comparisons and $26\,400$
+peripheral comparisons. Its maximum accepted squared-distance
+bound is
+\[
+ 72057586353253692 / 72057594037927936 < 1.
+\]
+This proves Proposition~\ref{mid:prop}.
+
+\paragraph{A configuration for all three middle strips.}
+For each $.362\le r\le .3625$ take $\mu=.143$,
+$w=1-2\mu$, $\beta=2\mu/w$ and orthogonal vectors $u,v$ with
+$|u|^2=r-.05$, $|v|^2=.05$. Use local notation in this example.
+In the perpendicular plane choose an orthonormal basis $N,A$.
+Put $s=r-\beta^2|u|^2$, $B=.87$, $L=\sqrt{s-B/4}$ and
+\[
+ p_1=u+v,\quad p_5=u-v,\qquad
+ p_{2,3}=-\beta u+LN\pm\sqrt B\,A/2,\quad
+ p_4=-\beta u-\sqrt s N .
+\]
+All five norms are $\sqrt r$. The two differences from $p_4$ to
+$p_2,p_3$ span the plane, and the first and fifth points span
+its perpendicular. Positive weights at $1,5$ equal to $\mu$,
+at $2,3$ equal to $w\sqrt s/(2(\sqrt s+L))$ and at $4$ equal to
+$wL/(\sqrt s+L)$ sum to one and balance zero, giving affine
+independence and minimality of the ball. Since $.311<s<.313$
+we have $\sqrt s/2<L<\sqrt s$, so $\mu$ is a least weight.
+
+The squared distances inside the triangle are
+$B,2s+\sqrt{4s^2-Bs},2s+\sqrt{4s^2-Bs}$, all in $[B,1)$.
+The pair $1,5$ has squared distance $.20$. All six cross deficits
+equal $g-2\beta|u|^2\in(.024,.027)$. Adjoin
+$(1-1/\sqrt r)p_5$, which has norm $1-\sqrt r$ and distance
+one to $p_5$. By the triangle inequality the diameter is now one.
+Deleting $p_5$ gives $M=.13$ and $p>.14$. By projecting onto the
+plane of $u,v$ and computing distance to the line through
+$-\beta u$ and $u+v$,
+\[
+ h^2=\frac{4\mu^2|u|^2|v|^2}{|u|^2+w^2|v|^2}
+ ,\qquad .061<h<.062 .
+\]
+Here $s$ and $h^2$ increase with $r$, and the cross deficit
+decreases, so the stated bounds follow from the two endpoints.
+Since $C(g,h)\ge .275/2+.061^2/(.276+2\cdot .062^2)$,
+$(T-m(g,h))/h=1/\mu-1/C(g,h)>.35$. The largest matching sum is $.13+g-2\beta|u|^2\in(.154,.157)$,
+since every matching uses one cross edge. At the three lower
+endpoints $.3624$, $.3623$ and $.362$ these choices meet the
+respective middle-strip hypotheses beyond the height cut.
+Other sufficient conditions may apply.
+
+\section{Extending three five-contact tests}\label{second:sec}
+
+\begin{proposition}\label{second:prop}
+In the five-contact setting of Section~1 let $.362\le r\le .3625$.
+A strict partition exists if any one of the following holds.
+\[
+ h\le .0505,\qquad
+ .0447\le h\le .08\ \text{and}\ M\ge .15,\qquad
+ .076\le h\le .08 .
+\]
+For $.362\le r\le .3624$ a strict partition also exists if
+the pair $(h,p)$ satisfies a row below. The listed $W$ is an
+upper bound on $p$.
+The last column gives the interior cuts in the certificate.
+\[
+\begin{array}{ccc}
+\toprule
+ h&W&\text{Interior cuts}\\
+\midrule
+{}[.0505,.052]&.14&\text{none}\\
+{}[.052,.054]&.135&\text{none}\\
+{}[.054,.056]&.13&\text{none}\\
+{}[.056,.060]&.125&.058\\
+{}[.058,.0645]&.12&.061\\
+{}[.0645,.080]&.11&.068,.072,.076\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+
+We prove the proposition by varying the peripheral rule for a
+marked edge and using complementary projections without a mark.
+Use the conventions of Section~\ref{flank:sec}. In all new boxes
+$0<a\le h\le b\le .08$, $L=l-b^2\ge .3556>1/3$ and
+\[
+ s_0=16(3/8-u+a^2)\le s\le S_0(.3556)=97/264<.368 .
+\]
+The height estimates apply since $G\in[.275,.276]$,
+$2h^2<g^2$ and $4h\le T\le\sqrt u<.61$.
+Unless specified otherwise, the initial interval for $T$ is
+$[0,.61]$. All the bounds below are recomputed for the current
+box.
+
+\subsection{A separate peripheral rule for each position}
+
+Choose an edge $AB$ of largest deficit $M$ for all of $K$,
+and denote the opposite edge by $CD$. Whenever the mark is
+used, pair $A$ with $B$ and $C$ with $D$, even if this matching
+does not attain $p$. Retain the width cut, the six central
+thresholds in each orientation and the support planes of
+Section~\ref{flank:sec} for the middle heights. In particular,
+each of the seven anchor rows and its average with the enclosing
+ball uses the endpoint chosen by the unreflected trial height.
+For a peripheral point let $j$ be the rank of the partner of
+rank four. Use the leading label if $j=1$. Otherwise use the
+partner when
+\[
+ X_1-X_j+d_2z_2-d_3z_3+d_t v+d_0\le0
+\]
+and the leading label when this fails. The four parameters
+$(d_t,d_2,d_3,d_0)$ can have either sign and depend on both
+the orientation and the position of $AB$. Retaining both weak
+inequalities gives two closed half-spaces covering the region.
+Enumerate all permutations preserving the mark and, for peripheral
+comparisons, matching the chosen labels.
+
+\paragraph{Large deficits.}
+Suppose $M\ge .20$ and $.0505\le h\le .08$.
+Proposition~\ref{flank:prop} applies on $[.3624,.3625]$.
+For $r\in[.362,.3624]$ the group \grp{large} of \grp{marked.json}
+uses $34$ intervals covering this height range. Since
+$s-M<.168$, the marked matching is maximal. Reconstruct the
+ten rows and seven averages as for \grp{dual}, with
+$(E,J,U,W)=(.20,0,.35,.35)$ when the initial $S\le.35$ and
+$(.20,0,.40,.40)$ otherwise. The verifier checks $S<.40$.
+Use the special second-gap bound for position $12$ whenever
+$S\le.35$, with $\delta=.20$. All these choices use the new
+parameters in \eqref{flank:interp}.
+
+\paragraph{The remaining marked cases.}
+The group \grp{remaining} uses the following closed boxes in $r,h$
+with $r$ ranging over $[.362,.3625]$. Each line assumes
+$M\ge .15$. The tuple lists lower bounds on the two marked
+matching deficits in order $AB,CD$, followed by upper bounds on
+$M,p$.
+\[
+\begin{array}{cllcr}
+\toprule
+ \text{Mode}&h&\text{Condition}&(E,J,U,W)&\text{Count}\\
+\midrule
+ 0&[.0447,.08]&M\le.20,\ p\le.22&(.15,0,.20,.22)&44\\
+ 1&[.0447,.08]&M\le.20,\ p>.22&(.15,.02,.20,.40)&26\\
+ 3&[.0447,.0505]&M\ge.20&(.20,0,.40,.40)&2\\
+\bottomrule
+\end{array}
+\]
+In mode 1 any matching omitting $AB$ has sum at most
+$s-M<.218$, so $\Delta_{CD}=p-M>.02$.
+Mode 0 makes no assumption on which matching is largest.
+In all three modes the ordinary rows and direct fifth-ball row
+use the original bounds. Reduce $S,n$ via the matching cap $W$
+as in \cite[Section~2.2]{threshold}, checking $0<n\le S<.40$.
+For the marked anchor rows use \cite[Section~3]{threshold}
+with $\mathcal H$, the given edge lower and upper bounds,
+and the cap $W$ on the two matchings other than $AB|CD$.
+As before, omit zero lower bounds and any upper cap at least $S$.
+Omit all corrections involving maximality of $AB|CD$.
+The exchanged-rank row remains valid by relabelling.
+For interpolation use the concentration refinement of
+Section~\ref{flank:sec} with the reduced bounds and the original
+first anchor row.
+
+For the $22$ mode 0 boxes entirely inside $.072\le h\le.079$, the
+verifier checks $S\le.35$ and also uses
+\cite[Sections~6--7]{threshold} with $t'=.15$.
+For gap two at position $12$ use the special bound of
+Section~\ref{flank:sec} with $\delta=.15$ and the reduced $S$.
+Here $0<\delta\le\Delta_{12}\le S\le .35$, as required.
+Elsewhere use the specified-edge bound for gap two.
+For gap three when rank four belongs to $AB$, the incident
+marked deficit is in $[.15,.20]$. Thus in the third-gap
+calculation of \cite[Section~7]{threshold} replace
+$I'=K_0+S/4+K_2 S^2$ by $K_0+.20/4+K_2(.20)^2$,
+using the entry bound with $\tau_i\le.20$ at the marked
+endpoint. If rank four is outside $AB$, each incident edge has
+deficit at most $S-.15$, so use that incident-edge cap.
+All refinements have the same interpolation weight and first
+anchor row. Their componentwise minima are valid in
+\eqref{flank:interp}.
+
+\subsection{Two uses of levels without a marked edge}
+
+Write $c_j(\omega)=-2f_j\tr B_0\omega$. In both groups of
+\grp{layers.json} we bound the mean
+$(c_2(\omega)+c'_2(\omega'))/2$ from below by $m_*$ when the
+two leading pairs of labels are complementary. The prime applies
+the same rule to the other ordering. Use the level argument
+of Section~\ref{mid:sec} with no offsets, setting
+\[
+ t_k=m_*+(k-(N+1)/2)\gamma,\qquad k=1,\ldots,N,\quad\gamma>0.
+\]
+A point qualifies at level zero unconditionally and at level
+$k>0$ if $c_2(\omega)\ge t_k$. When the highest qualifying level
+of the first point is $k<N$, the other point has $c'_2(\omega')$ above
+$2m_*-t_{k+1}=t_{N-k}$. Thus for complementary central pairs
+test only levels summing to $N$, and for all other pairs test
+zero against zero. Only the distance test uses the levels.
+
+\paragraph{Alternating directions.}
+Use \grp{layers_low} on $[.362,.3624]$. For $h\le.04472$,
+$r-h^2\ge .362-.04472^2>.360$, so \cite[Theorem~1]{anchors}
+suffices. For $.04472\le h\le.0505$ with $M\le.15$, take
+$(U,W)=(.15,1)$ for the caps on $M,p$, splitting at $.047,.049$.
+For each row of Proposition~\ref{second:prop} with a matching cap
+take $U=W$ since $M\le p$. This gives fourteen records in all.
+
+The first three records have initial $T$ lower bound $m_0=0$.
+In the others $M\le.14$ and $.0505\le h\le.08$.
+Proposition~\ref{pole:transfer} allows us to assume
+\[
+ T>m(g,h)+.13h\ge m(G,a)+.13a\ge m_0 .
+\]
+Indeed all applicable pole bounds here allow $.13$,
+$C(G,a)\le G/2+.08^2/G<1/5$, and the monotonicity argument
+of Section~\ref{mid:sec} applies with $G=.276$.
+The last inequality is checked against the stored $m_0$.
+Start with $T\in[m_0,.61]$. Use the original bounds in
+\grp{build}, then the cap $p\le W$ in \grp{reduced} to obtain
+$0<n=S\le.35$. This last restriction is checked after reduction.
+
+As in Section~\ref{flank:sec}, translate by $t=\sigma v-h$.
+Use the translated enclosing row, the three unmarked anchor rows
+with corrections for $U,W$, and the $3:22$ mixture recomputed
+with the reduced bounds. Its tilt has modulus at most $.06S\le.021$
+and the tail argument needs only $n=S<1$.
+Use the direct and interpolated fifth-ball rows as in
+\grp{free_rows} of \grp{threshold.py}. For the interpolation
+take the original first anchor row, using the free multiplier
+estimates, the cap $\min(S,U)$ on incident deficits, and, only
+for $W\le S$, both pairwise weight bounds of
+\cite[Sections~5--6]{threshold}. The checks for these estimates
+use the reduced $S,n$. A row
+$q+Bz+d't+e'\le0$, $d'\le0$, gives
+\[
+ q_v+Bz+\sigma(d'-a-b)v+e'-d'a+a^2\le.8(b-a),
+\]
+since $h^2-d'h\ge a^2-d'a$ and $|v|\le\sqrt u+b<.8$.
+
+Use $\omega=(e_3+e_4)/2$ for the levels. Start $m_*$ at the
+reversed-order mean bound of Section~\ref{flank:sec}. For
+$W\le S$, apply \eqref{mid:var} with $V=-S$ and use the
+Schur complement estimate preceding it. Neither step requires
+a mark. With the same $\Lambda,p_i,d_i$ this gives
+\[
+ \Lambda^2\ge1+s/2-p_2-p_3-
+ \frac{d_2^2+d_3^2}{16(1-S)}\ge1+s_0/2-2W>0,
+\]
+since $1/(4(1+S))\ge1/(16(1-S))$.
+Increase $m_*$ by taking the maximum also with a downward
+bound for $\sqrt{1+s_0/2-2W}/\sqrt2$.
+
+Compute $D_j\le c_j(\omega)-c_2(\omega)/2$ for $j=1,3$ by
+the six-draw rule with $f_j-f_2/2$ and the unmarked correction
+list for $U,W$ from Section~\ref{flank:sec}. Explicitly, take
+the untilted degree-six polynomial for gap $j$ minus half that
+for gap two before adding the corrections and maximising.
+The absolute tail bound is $(U_6/2+V_6 S/4)/\sqrt2$ since
+$|f_j-f_2/2|=1/\sqrt2$ and $|P\omega|=1/2$.
+At a positive level add
+\[
+ q_v+(D_1+t_k/2)z_1+t_kz_2+(D_3+t_k/2)z_3\le1-L .
+\]
+Apply the alternating tests and witness rule of
+Section~\ref{flank:sec}, with the last two vertical limits
+summing to one and the final step using the failure three steps
+earlier. Keep separate regions at each central level. Test all
+unordered region pairs with the required level sum and all
+rank permutations preserving the witness and any selected
+peripheral label. Complementarity means that ranks one and
+two map into the last two. Exchanging the points inverts the
+permutation and leaves the sum unchanged.
+
+\paragraph{A symmetric tilt.}
+The group \grp{layers_high} uses $r\in[.362,.3625]$,
+$.076\le h\le.08$ and $M\le.15$. Use the unshifted rows
+of the high boxes in Section~\ref{flank:sec} with
+the multiplier $23/20$ and tilts $(.05,.04)$. The current $L>1/3$,
+$0<n\le S<1$ and $s\ge s_0$ suffice for these calculations,
+with the sign and projection checks repeated on each new box.
+For the levels use the separate probability vector
+\[
+ \omega_*=(e_3+e_4)/2+
+ .1(\Delta_{13}+\Delta_{23}-\Delta_{14}-\Delta_{24})(e_4-e_3).
+\]
+The perturbing scalar has modulus at most $.1S<1/2$.
+Use local notation $A_0,\ldots,A_5$ for six lower bounds in the order
+\[
+ c_1(e_4),\ c_2(e_4),\ c_3(e_4),\
+ c_1(\omega_*),\quad
+ \tfrac12(c_2(\omega_*)+c'_2(\omega_*')),\quad c_3(\omega_*).
+\]
+Only the fifth quantity requires complementary leading pairs.
+Indeed $c_2(\omega_*)$ depends only on the set of the two
+leading physical labels. Interchanging the last two reverses
+both the scalar difference and the vector difference, and
+$f_2$ is unchanged within either pair. Thus $(13)(24)$
+represents the other ordering for the mean. In zero-based
+edge-count indices this permutes the counts by
+$(5,1,3,2,4,0,6)$. Average the two second-gap polynomials on
+the same counts before maximising. The tail bound is unchanged
+by averaging, with tilt rate $.1$ for the last three quantities.
+
+For each of the six calculations add nonnegative multiples of
+$\pi_i\mathcal H$ for all seven types and of
+$\pi_i(.15-\Delta_i)$ for the six real edges. The latter have
+conditional values
+\[
+ m'_i\left(\frac{.15}{6}-\frac{S(m'_i-1)}{6\cdot5}\right).
+\]
+This follows by specifying type $i$ for the first draw and then
+for both initial draws. Nonnegativity is required of the
+unconditional corrections. The verifier adds the two polynomials
+for the mean and doubles the corrections before dividing by two.
+
+Retain the interpolated row obtained with the original first
+anchor row. Now replace that anchor row's three horizontal
+coefficients by $A_0,A_1,A_2$, checked positive. These are
+bounds for the same actual coefficients $\mathcal C_j$.
+Thus the four bounds in \eqref{flank:planes} still apply
+with their own original parameters, and
+\eqref{flank:joint} is verified afresh with these new $C_j$.
+Use its combined row divided by $1+23/20$.
+
+Use $m_*=A_4$ and at positive level $i$ add the relaxed
+\eqref{flank:anchor} with coefficients $(A_3,t_i,A_5)$.
+Take the ordinary central threshold with $v=t$ and assign
+peripheral points their leading label. For complementary central
+pairs reverse all ranks, using levels $(i,N-i)$ with
+$0\le i\le\lfloor N/2\rfloor$ by symmetry. For noncomplementary
+central pairs use two zero levels and the rank permutation
+$(4,2,3,1)$ in one-line notation. Indeed the coefficient of
+$z_j z'_k$ in the horizontal inner product is the intersection
+size of the two leading sets of sizes $j,k$ minus $jk/4$.
+The intersection has size at least $\max(0,j+k-4)$ and at least
+one for $(j,k)=(2,2)$ in this case. The displayed permutation
+attains all nine lower bounds simultaneously. Hence it gives an
+upper bound for squared distance because the gaps are nonnegative.
+For peripheral pairs fix rank one and reverse the rest.
+
+\subsection{Coverage and strict inequalities}
+
+The two record formats in \grp{marked.json} are
+\[
+ \grp{large}\quad [i,a,b,\mathrm{vec}],\qquad
+ \grp{remaining}\quad [i,a,b,l,u,\mathrm{mode},\mathrm{vec},P'] .
+\]
+Use the same zero-based source list of $34$ entries as for
+\grp{dual} in Section~\ref{flank:sec}. Take both multiplier
+tables at index $i$ for \grp{large}. For \grp{remaining} take
+only the ordinary multipliers there and the marked table $P'$
+from the new record. The $100$ integers in $\mathrm{vec}$ give
+a width cut and then, for each orientation starting with the
+positive one, six thresholds and six four-entry peripheral rules
+in edge order. The verifier checks the height cover for
+\grp{large}. For each remaining mode split the $r$ interval at
+every box endpoint. On each closed subinterval check the height
+cover using only boxes spanning that entire subinterval.
+The only interior cut in $r$ is $.3621$ in mode 0.
+
+In \grp{layers.json} a \grp{layers_low} record gives the box,
+$(U,W)$, ordinary and unmarked multipliers, the three mixture
+and two difference multiplier vectors, $N,\gamma$, a starting bit
+and the alternating test table. Each of the fourteen records uses
+ten tests and three positive levels. A \grp{layers_high} record gives
+the box, ordinary and two-tilt multipliers, $(E_2,E_3)$, six
+vectors of thirteen multipliers, the threshold, $\gamma,N$.
+These boxes join end to end from $.076$ to $.08$, with
+$N\in\{12,26,50\}$.
+In both files the geometric parameters have unit $10^{-8}$
+and multipliers unit $10^{-7}$. Indices, modes, bits and level
+counts are integers without scaling.
+
+Every new box uses the cube of Section~\ref{sec:engine},
+since $3z_j^2/4\le |X|^2\le u$ and $|v|<1$. All comparisons
+retain both closed sides on boundaries. The integer tests of
+\grp{marked.py} and \grp{layers.py} have the following maxima
+for the squared-distance numerators.
+\[
+\begin{array}{lrr}
+\toprule
+ \text{Group}&\text{Records}&\text{Numerator}\\
+\midrule
+ \grp{large}&34&72057586761885328\\
+ \grp{remaining}&72&72057556771154528\\
+ \grp{layers_low}&14&72057490060995900\\
+ \grp{layers_high}&24&72057574116637020\\
+\bottomrule
+\end{array}
+\]
+All four are strictly below $2^{56}$, giving strict bounds
+also for the suprema in each part.
+
+The first two groups together with Proposition~\ref{flank:prop}
+cover $M\ge.15$ throughout $[.0447,.08]$. At $h\le.0505$ use
+the four-anchor bound or \grp{layers_low} for the other cases
+up to $r=.3624$, and Proposition~\ref{flank:prop} above it.
+For $.076\le h\le.08$ use \grp{layers_high} when $M\le.15$.
+The matching caps are covered directly by \grp{layers_low}.
+All endpoint equalities are included. This proves
+Proposition~\ref{second:prop}.
+
+\section{A second middle strip}\label{strip:sec}
+
+The smaller edge cap in Proposition~\ref{second:prop} lets us
+keep track of a lost term in averaging the last two anchor balls.
+Their difference controls the last gap. We first specify where
+this improvement is used.
+
+\begin{proposition}\label{strip:prop}
+In the five-contact setting of Section~1 let
+$.3623\le r\le .3624$ and $M\le .15$.
+It suffices for a strict partition that $h$ lie in one of the
+intervals below and $p$ be at least the corresponding entry.
+\[
+\begin{array}{c|cccccc}
+ h &[.0505,.052]&[.052,.054]&[.054,.056]&[.056,.060]&[.060,.0645]&[.0645,.076]\\
+\midrule
+ p & .14 & .135 & .13 & .125 & .12 & .11
+\end{array}
+\]
+\end{proposition}
+
+\subsection{Changing the bounds in Section~\ref{mid:sec}}
+Retain the maximum matching $x+y=p$ with $x\ge y$ and mark
+the edge of deficit $x$. Set $l=.3623$, $u=.3624$.
+For a record $a\le h\le b$ we now have
+\[
+ L=l-b^2\ge .356524>1/3,\qquad
+ s_0=16(3/8-u+a^2)\le s\le S_0(.356524)<.347 .
+\]
+Set $\epsilon_a=.140$ for $a<.055$, $.145$ for
+$.055\le a<.060$, and $.150$ for $a\ge.060$.
+Since $M\le .15$, Proposition~\ref{pole:transfer} applies.
+Its available coefficient is nondecreasing on $[.0505,.076]$,
+so only $T>m(g,h)+\epsilon_a h$ needs checking. Use
+$G=1-2l=.2754$ and
+\[
+ L_T=10^{-8}\lfloor10^8(m(G,a)+\epsilon_a a)\rfloor .
+\]
+Again $2h^2<g^2$ and $C(G,a)\le G/2+.076^2/G<1/5$.
+
+Read the first 33 integers of a row of \grp{strip.json} as
+\[
+ i_0,\ a,\ b,\ P_0,\ W_0,\ E,\ J,\ N,\ \gamma,\ \theta_0,\ldots,\theta_5
+\]
+with the six four-entry vectors written out. The units are $10^{-8}$
+except for the index $i_0$ and level count $N$. Use record $i_0$
+of \grp{lower_layers}, counting from zero, for the three sets of
+multipliers, the peripheral parameters, the selected balance
+tests and the edge cap, reducing the cap to at most $.15$.
+Denote the resulting cap by $U$. All other data come from the new
+row. As before the restrictions are $x\ge E>0$, $y\ge J\ge0$,
+$P_0\le p\le W_0$ and $M\le U$.
+
+Use all height endpoints and all boundaries in
+Proposition~\ref{strip:prop} to form 37 closed subintervals.
+In each, start the $p$ range at the value in the corresponding
+column and end it at $.30$ since $p\le2M$. At a common boundary
+each adjacent interval certifies its own column.
+Use the covering test of Section~\ref{mid:sec} with $.15$
+in place of $.20$ throughout. Thus a record with $U<.15$
+is used only up to $\min(W_0,U)$, and for a subinterval with
+lower end $p_-$ we cover $[\max(0,p_--.15),p_-/2]$ by the
+intervals $[J,p_--E]$. There are 233 closed subintervals in
+the $p$ variable in total.
+
+Use $[L_T,.61]$ for $T$. Recompute $S,n$ and the two projection
+bounds of Section~\ref{mid:sec}. The code checks $0<n\le S\le .35$,
+$0<P_*\le W$ and $0\le J\le E\le U$. Apply the translated
+constraints, levels, label rule and rank comparisons of that
+section. For 52 records there is an extra list of multipliers.
+We explain the additional constraints for these records next.
+
+\subsection{The last two balls together}
+Work in the sorted frame with $f=f_2$, $F=P\Delta P$ and
+$A=(I+F)^{1/2}$. An orthonormal basis is $f$ together with
+$d=(e_1-e_2)/\sqrt2$ and $d'=(e_3-e_4)/\sqrt2$. Put
+\[
+ Z=z_2+(z_1+z_3)/2,\qquad
+ X=Zf+(z_1d+z_3d')/\sqrt2,\qquad
+ w=b_3-b_4=Ad'.
+\]
+Write $\alpha=f\tr w$, $\beta=\sqrt2 d\tr w$ and
+$\kappa=\sqrt2(d')\tr w$. With the exact coefficients
+$c_j=-f_j\tr(b_3+b_4)$ of Section~\ref{mid:sec} set
+$D_j^*=c_j-c_2/2$ for $j=1,3$. The larger of the two horizontal
+linear forms from anchors three and four is
+\[
+ \Phi=c_2Z+D_1^*z_1+D_3^*z_3+|X\tr w|.
+\]
+We need a lower bound on $\eta=D_3^*+\alpha/2$.
+For $Z>0$, use $0\le z_3/(2Z)\le1$ to get
+\[
+ |X\tr w|\ge \frac{z_3}{2Z}X\tr w
+  =\frac{\alpha z_3}{2}+
+    \frac{\kappa z_3^2+\beta z_1z_3}{4Z}.
+\]
+
+The extra records have $W_0\le .20$. In fact $S\le .4$
+suffices for the following estimates. Since $\|F\|\le S$,
+$\kappa\ge\sqrt{2(1-S)}>1.095$. The remainder
+$R=A-I-F/2$ satisfies $-.026I\preceq R\preceq0$, by
+\[
+ 0\le1+t/2-\sqrt{1+t}
+ =\frac{t^2}{2(1+\sqrt{1+t})^2}\le .8-\sqrt{.6}<.026
+ \quad(|t|\le .4).
+\]
+The off-diagonal entry $|d\tr Rd'|$ is at most
+$\|R+.013I\|\le.013$. Also
+$|d\tr Fd'|=|\Delta_{13}+\Delta_{24}-\Delta_{14}-\Delta_{23}|/2
+ \le W_0/2$, so $|\beta|\le\sqrt2(.05+.013)<.09$.
+Completing a square and using $z_1\le2Z$ yields
+\[
+ \frac{\kappa z_3^2+\beta z_1z_3}{4Z}
+ \ge\frac{z_3^2}{4Z}-\frac{.09^2z_1^2}{16\cdot.095Z}
+ \ge\frac{z_3^2}{4Z}-.011z_1 .
+\]
+
+For position $i$ let $H_i\le\eta$ and let $(X_0,t_0,Z_0)$
+be a positive-level row of Section~\ref{mid:sec}. Thus
+$c_2\ge t_0$ and $D_1^*\ge X_0-t_0/2$. For
+$\tau\in\{.02,.04,.06\}$ use
+$z_3^2/(4Z)\ge\tau z_3/2-\tau^2Z/4$. We get
+\begin{align*}
+ \Phi &\ge t_0Z+(X_0-t_0/2-.011)z_1+H_iz_3+z_3^2/(4Z)\\
+      &\ge(X_0-.02)z_1+t_\tau z_2+(t_\tau/2+H_i+\tau/2)z_3,
+       \qquad t_\tau=t_0-\tau^2/4 ,
+\end{align*}
+since $.011+\tau^2/8<.02$. The final inequality holds also
+for $Z=0$, when all gaps vanish. It does not require $H_i$
+to be positive. Append the three rows with these horizontal
+coefficients to each positive central level. Their translated
+vertical and constant entries are those of the other anchor rows.
+The old rows are retained.
+
+\subsection{Computing the new coefficient}
+The middle coefficient of the fourth ball is
+$C_{24}=-2f\tr b_4=c_2+\alpha$. Thus
+\[
+ \eta=c_3-c_2+C_{24}/2
+ =-\sqrt2\left(\sqrt2 (f_3-f)\tr B_0\omega
+                  +\tfrac12\sqrt2 f\tr B_0e_4\right),
+ \qquad \omega=(e_3+e_4)/2 .
+\]
+Let $\mathcal P(a,b)$ be the degree-six approximation to
+$\sqrt2 a\tr B_0b$ from \cite[Section~3]{threshold}.
+Use the polynomial
+\[
+ J_*=2\mathcal P(f_3,\omega)-2\mathcal P(f,\omega)+\mathcal P(f,e_4).
+\]
+By linearity in the first argument, the error of $J_*/2$
+for the parenthesis above is bounded by
+\[
+ 2\,\frac{\sqrt3}2
+ \left(U_6\,\frac{\sqrt3}2+V_6 n/4\right).
+\]
+Indeed $|f_3-f|=\sqrt3/2$, $|P\omega|=1/2$, $|f|=1$ and
+$|Pe_4|=\sqrt3/2$. The two tail estimates, the second taken
+with weight $1/2$, are each at most half this bound.
+
+For clarity index the six edges from 0 to 5 as in
+Section~\ref{mid:sec} and use index 6 for the slack. Let $i'=5-i$.
+The first contribution to the upper estimate of $J_*$ in
+\grp{strip.eta_bound} uses rows 5 and 4 of \grp{moments} with
+the odd entries omitted, then all of row 1. This discards the
+tilt terms. In each of the six marked positions add the following
+corrections multiplied by the nonnegative prices of that position,
+in order.
+\begin{enumerate}
+\item The determinant correction $\mathcal H$ of Section~\ref{flank:sec}.
+\item $\pi_k(x-E)$, and if $J>0$ also $\pi_k(y-J)$,
+each for $0\le k\le6$.
+\item If $U<S$, the six terms $\pi_k(U-\Delta_k)$, where
+$\Delta_k$ denotes the deficit at position $k$.
+\item If $W_0<S$, the terms $\pi_k(W_0-p_j)$ for each of the
+three matching sums in Section~\ref{mid:sec}, then increasing $k$.
+\item For the two other matching sums in the same order,
+$\pi_k(p-p_j)$. Finally take $\pi_k(p-P_0)$ and $\pi_k(x-y)$.
+In the last two items $k$ runs from 0 to 6 within each family.
+\end{enumerate}
+All terms are nonnegative on the stated domain. For counts $m'$
+from six draws, the last two families have conditional values
+\begin{align*}
+ m'_k\left[\frac S{30}
+  (m'_i+m'_{i'}-\mathbf1_{k\in\{i,i'\}})-P_0/6\right],\\
+ \frac{S m'_k}{30}
+  (m'_i-m'_{i'}-\mathbf1_{k=i}+\mathbf1_{k=i'}).
+\end{align*}
+On multiplying by the common integer scale, round the subtracted
+$P_0/6$ term down on that scale. This can only increase the
+upper estimate. Take the maximum over all 924 counts, undo the
+scales, divide by two, add the tail bound, multiply by $-\sqrt2$
+with directed rounding and round down to the $10^{-8}$ grid.
+This is $H_i$.
+
+The 52 extra lists each have six one-row tables of nonnegative
+integers in units of $10^{-7}$. Each row has 63 or 70 entries
+according as $J=0$ or $J>0$. The 289 records of \grp{strip}
+give $38\,590$ central and $17\,340$ peripheral comparisons,
+with maximum squared-distance bound
+\[
+ 72057588122800800 / 72057594037927936 < 1 .
+\]
+The bound is uniform even at ties. This proves
+Proposition~\ref{strip:prop}.
+
+\section{Ordering the endpoints of a marked edge}\label{directed:sec}
+
+Choose a matching with largest deficit sum and mark its edge of
+larger deficit. Ordering its endpoints by total incident deficit
+gives an extra inequality for each ordering of the four ranks.
+We use this refinement in the second group below.
+
+\begin{proposition}\label{directed:prop}
+In the five-contact setting of Section~1 take
+$r\in[l,u]=[.362,.3623]$. A strict partition exists in each
+of the following cases.
+\[
+\begin{array}{cccc}
+\toprule
+\text{Group}& h & p & \text{Edge cap}\\
+\midrule
+\grp{tail} &[.0447,.08]&[.16,.30]&M\le.15\\
+\grp{oriented} &[.0505,.076]&[.14,.16]&M\le.15\\
+\grp{bridge} &[.052,.054]&[.135,.14]&\\
+             & [.054,.056]&[.130,.14]&\\
+             & [.056,.060]&[.125,.14]&\\
+             & [.060,.0645]&[.120,.14]&\\
+             & [.0645,.076]&[.110,.14]&\\
+\bottomrule
+\end{array}
+\]
+Indeed $M\le p\le2M$, so the upper endpoint $.30$ in the
+first line is automatic, as is $M\le.15$ in the last five.
+All intervals are closed and either adjacent line can be used
+at a shared endpoint if its conditions hold.
+\end{proposition}
+
+\subsection{Choosing a record}
+
+Fix a matching of maximum sum $p=x+y$, with deficits $x\ge y$.
+Mark its edge of deficit $x$ as $AB$. In \grp{oriented} choose
+the names so that $r_A\ge r_B$, using the row sums from
+Section~\ref{flank:sec}. Fix these choices, including all ties,
+once for the whole set. In the sorted frame let $e=0,\ldots,5$
+index the position of $AB$ in the order $12,13,14,23,24,34$.
+The opposite edge has position $5-e$. The record uses index $i=e$
+except in \grp{oriented} when $B$ precedes $A$, in which case
+$i=e+6$.
+
+Each file \grp{tail.json}, \grp{oriented.json} or \grp{bridge.json}
+has rows
+\[
+ (i_0,a,b,P_0,U,W_0,E_0,J_0,l,u,\mathrm{vec},\mathrm{prices}).
+\]
+The zero-based index $i_0$ selects only the ordinary multipliers
+of a record from the filtered list of 34 in
+Section~\ref{flank:sec}. The units are $10^{-8}$ for heights and
+$\mathrm{vec}$, $10^{-4}$ for $l,u$, $10^{-3}$ for the five
+entries from $P_0$ through $J_0$, and $10^{-7}$ for the
+nonnegative multipliers in $\mathrm{prices}$. Put
+\[
+ E=\max\{E_0,10^{-3}\lfloor1000P_0/2\rfloor\},
+ \qquad J=\max\{J_0,P_0-U\}.
+\]
+The record requires
+\[
+ a\le h\le b,\quad P_0\le p\le W_0,\quad
+ M\le U=.15,\quad x\ge E,\quad y\ge J.
+\]
+The two added bounds follow from $x\ge p/2$ and $y=p-x$.
+
+In each line of Proposition~\ref{directed:prop} cut the height
+range at every record endpoint. For each resulting closed interval
+use records of that group spanning it, cutting the indicated $p$
+range at their $P_0,W_0$. On each closed piece $[c,d]$ the
+records spanning it must cover
+\[
+ [\max(0,c-.15),c/2]\quad\text{by the intervals}\quad[J,c-E].
+\]
+This is checked by extending from the left in increasing order of
+$J$. As in Section~\ref{mid:sec}, a record covering
+$\min(y,c/2)$ applies, since $x\le.15$ and
+$x\ge c-\min(y,c/2)$. The choice is independent of the pair of
+points to be tested. The three groups give $35,48,75$ height
+intervals and $73,48,186$ closed rectangles, respectively.
+
+\paragraph{Bounds on the new box.}
+Use Proposition~\ref{pole:transfer} with $M\le.15$. For $a$ in
+\[
+ [.0447,.045),\quad [.045,.050),\quad [.050,.055),\quad
+ [.055,.060),\quad [.060,.08]
+\]
+take $\epsilon_a=.117,.130,.140,.145,.150$, respectively.
+The available coefficient is nondecreasing up to $.08$.
+Thus it remains to test $T>m(g,h)+\epsilon_a h$.
+As in Section~\ref{strip:sec} start with
+\[
+ T\in[10^{-8}\lfloor10^8(m(G,a)+\epsilon_a a)\rfloor,.61],
+ \qquad G=1-2l=.276 .
+\]
+Indeed $2h^2<g^2$, $G/2+.08^2/G<1/5$ and $\sqrt u<.61$.
+Here $L=l-b^2\ge.3556>1/3$. Use the common bounds of
+Section~\ref{flank:sec} and the matching reduction with cap $W_0$
+from \cite[Section~2.2]{threshold}. After reduction set
+\[
+ n\gets\min(n,S-J).
+\]
+Every vertex misses one of the two matching edges, both of
+which have deficit at least $J$. Thus $r_j\le n$ for all four
+labels. We have $0<n\le S\le.4$ since $S_0(.3556)<.368$
+before upward rounding to mesh $10^{-8}$ and the matching test
+only decreases the bound. The verifier checks positivity of $n$,
+$0\le J\le E\le U$ and $0<E\le E+J\le S$.
+
+\subsection{Corrections at six or twelve positions}
+
+Use the six-draw rule of Section~\ref{flank:sec} with the
+reduced $S,n$, indexing the slack by 6. For each $i$ the first
+nine vectors of multipliers give three marked anchor rows, in
+order of the number of anchors averaged, then of the gap.
+Use the correction list at the end of Section~\ref{strip:sec},
+with marked position $e$. In particular after maximality of
+the matching include both families
+\[
+ \pi_k(p-P_0),\qquad \pi_k(x-y),\qquad k=0,\ldots,6 .
+\]
+Use exact conditional values, including $P_0/6$ on the common
+scale. In \grp{oriented} append the seven corrections
+$\pi_k(r_A-r_B)$. Write $L_j$ for the pair of physical labels
+at edge position $j$ and put $L_6=\varnothing$. With
+$\sigma_j=\mathbf1_{A\in L_j}-\mathbf1_{B\in L_j}$, these
+corrections have conditional values
+\[
+ \frac{S m'_k}{30}\left(\sum_{j=0}^6\sigma_j m'_j-\sigma_k\right).
+\]
+Indeed $r_A-r_B=\sum_{j=0}^5\sigma_j\Delta_j$, and the six
+draws give $S m'_k(m'_j-\mathbf1_{k=j})/30$ for
+$\pi_k\Delta_j$. Nonnegativity of the corrections in expectation
+follows from the fixed ordering. Maximise over the 924 counts
+and use the same tails and downward rounding as in
+Section~\ref{flank:sec}.
+
+\paragraph{Rows at level zero.}
+Use the ten rows in the order of Section~\ref{flank:sec},
+retaining $t\ge m-1$ for the new lower bound $m$ on $T$.
+Recompute the ordinary rows and direct fifth-ball row
+before matching reduction. For the exchanged-rank row apply
+the transposition of ranks three and four also to the location
+of $A$, then look up the first marked row at the resulting index.
+Use the same coefficients $(c'_1,c'_2,c'_2-1.061)$ as before.
+
+For \eqref{flank:interp} use the ordinary first anchor row and
+the reduced bounds, starting with the free multiplier and
+concentration estimates. When $S\le.35$ use in addition
+\cite[Sections~6--7]{threshold} as follows.
+\begin{itemize}
+\item For gap two use the specified-edge bound with $t'=E$,
+except when $e=0$, where we use the special bound of
+Section~\ref{flank:sec} with $\delta=E$. This applies to both
+$i=0$ and $i=6$ since $0<E\le\Delta_{12}\le S$ there.
+\item For gap three use the incident-edge cap $U$.
+If $W_0\le.19$ and $W_0\le S$, also use the balance bound
+since $p\le W_0$.
+\end{itemize}
+The verifier checks the signs and denominators on each box.
+Take componentwise minima only for the same interpolation.
+Append the seven averages of the anchor rows with $q\le r$,
+giving 17 rows. Throughout use the support planes of
+Section~\ref{flank:sec} with $h_0=a$ for a nonnegative
+unreflected trial height and $h_0=b$ otherwise. The error
+allowances are $(b-a)^2$ for anchors and $(b-a)^2/4$ for
+averages.
+
+\subsection{Partition and complementary pairs}
+
+In \grp{tail} and \grp{oriented} the first four entries of
+$\mathrm{vec}$ give the width cut of Section~\ref{flank:sec}
+choosing $v=t$ or $v=-t$ for the whole set. Next come the two
+orientations in this order. Each gives one four-entry central
+threshold per index $i$, then one signed four-entry peripheral
+bias per $i$, as in Section~\ref{second:sec}. This uses 100 or
+196 entries, respectively. In \grp{bridge} always take $v=t$
+and use only entries 4 through 51 counting from zero, namely
+six thresholds and six biases.
+
+For threshold $\theta_i$ put a point in the central part if
+$v\ge\theta_i\cdot(z_1,z_2,z_3,1)$. Otherwise use the peripheral
+rule of Section~\ref{second:sec} with the given bias, taking the
+partner of rank four from the matching at position $e$.
+In the comparisons retain both closed sides at every cut.
+Test all relative permutations preserving the marked edge,
+also preserving the endpoint $A$ in \grp{oriented}. Peripheral
+comparisons require the same selected physical label. Exchanging
+the two points preserves the distance.
+
+\paragraph{When to use levels.}
+For \grp{tail} and \grp{oriented} use levels only when
+$W_0\le.19$, $v=t$ is the chosen orientation, both points are
+central and $\{e,e'\}=\{0,5\}$. Their leading pairs of labels are
+then complementary. For \grp{bridge} use levels for all central
+pairs with complementary leading pairs, including the case when
+$AB$ crosses from the first two ranks to the last two.
+Every other comparison uses two zero levels.
+
+Use $c_j=-f_j\tr(b_3+b_4)$ and obtain
+$B_*\le(c_2+c'_2)/2$ from the projection bounds of
+Section~\ref{mid:sec} based on \eqref{mid:var}. Use
+\[
+ P_*=\max(P_0,E+J,s_0/3)\le p\le W=\min(W_0,S),
+ \qquad s_0=16(3/8-u+a^2).
+\]
+Indeed $s_0\le s\le3p$. For $\{e,e'\}=\{0,5\}$ use the twelve
+closed subdivisions of $[P_*,W]$ with the matching reduction
+at each right endpoint. For crossing pairs use the other bound
+there, checking $\rho\le1/(1+S)$. In each case take the downward
+square root of the bound on $\Lambda^2$ and divide by the upper
+square root of two. This alone gives the common $B_*$.
+
+Records with $W_0\le.19$ supply two more multiplier vectors
+per position $i$ after the first nine. These give $D_{ij}\le c_j-c_2/2$ for $j=1,3$.
+Use the untilted average of ranks three and four, combining
+twice the polynomial for gap $j$ minus that for gap two.
+Add all the corrections for $i$ above, maximise and undo the
+scales including the factor two. Since $|f_j-f_2/2|=1/\sqrt2$,
+the tail before conversion by $-\sqrt2$ is bounded by
+$(U_6/2+V_6 n/4)/\sqrt2$.
+
+Let $b_e^*$ denote entry $[6,1]$ of the zero-level row table
+at index $i=e$, counting from zero. Even for $i=e+6$ use the
+same offset as for $i=e$. Put
+\[
+ \delta_e=\begin{cases}
+ (b_e^*-b_{5-e}^*)/2 & e=0,5,\\
+ 0 &\text{otherwise},
+ \end{cases}
+ \qquad
+ t_e(k)=B_*+\delta_e+(k-5)\gamma .
+\]
+Take $\gamma=.006$ in the first two groups. In \grp{bridge}
+take $.0015$ for $e=0,5$ and $.00105$ for crossing positions.
+For $1\le k\le9$ require $c_2\ge t_0=t_e(k)$ and add an anchor
+row with horizontal coefficients
+\[
+ (X_0,t_0,Z_0)=(D_{i1}+t_0/2,\ t_0,\ D_{i3}+t_0/2).
+\]
+No extra average is taken. Level zero is unconditional.
+The offsets cancel and the spacings agree within each pair.
+If the first point's highest qualifying level is $k<9$, then
+$c'_2>2B_*-t_e(k+1)=t_{e'}(9-k)$. For $k=9$ the second
+point can always use level zero. Thus the ten comparisons
+$(k,9-k)$ suffice. Levels play no role in assigning parts.
+
+\subsection{A stronger joint bound for the last two anchors}
+
+Only for \grp{bridge}, at each positive level add three more
+anchor rows. Here $p\le W_0\le.14$. Use the notation
+$F,A,f,d,d',w,Z,\Phi,\alpha,\beta,\kappa$ of
+Section~\ref{strip:sec} for the two balls, so $A$ now denotes
+the matrix $(I+F)^{1/2}$. The twelfth multiplier
+vector at position $e$ gives $H_e\le c_3-c_2/2+\alpha/2$ by
+the calculation of $J_*$ there, with this record's parameters
+and its rounding of the $P_0/6$ term. For $Z>0$ this gives
+\[
+ \Phi\ge t_0 Z+(X_0-t_0/2)z_1+H_e z_3+
+              \frac{\kappa z_3^2+\beta z_1 z_3}{4Z}.
+\]
+
+We show that $M\le.15$, $p\le.16$ and $S\le.4$ suffice to
+sharpen the last term. The off-diagonal remainder in $A-I-F/2$
+between orthogonal unit vectors is at most $.013$ in modulus
+as in Section~\ref{strip:sec}. Also
+\begin{align*}
+ |f\tr Fd'|&=
+ |\Delta_{13}+\Delta_{23}-\Delta_{14}-\Delta_{24}|/(2\sqrt2)
+ \le .32/(2\sqrt2),\\
+ |d\tr Fd'|&=
+ |\Delta_{13}+\Delta_{24}-\Delta_{14}-\Delta_{23}|/2\le .08.
+\end{align*}
+The first estimate uses the sum of two matching sums, the
+second their difference. Hence $|\alpha|\le.32/(4\sqrt2)+.013
+<.070$ and $|\beta|\le\sqrt2(.04+.013)<b_*=.075$. Since
+$|w|^2=1-\Delta_{34}$,
+\[
+ \kappa^2=2(1-\Delta_{34})-2\alpha^2-\beta^2
+ >1.7-2(.070)^2-(.075)^2>(1.29)^2 .
+\]
+Positive definiteness of $A$ gives $\kappa\ge g_*=1.29$.
+Write $\lambda=\tau/\sqrt{g_*}$ for $\tau=.02,.04,.06$.
+Complete the square in $z_3-\lambda Z$, using
+$g_*u_0^2+\beta z_1u_0\ge-b_*^2z_1^2/(4g_*)$ for all $u_0$
+and $z_1\le2Z$. This gives
+\[
+ \frac{\kappa z_3^2+\beta z_1z_3}{4Z}
+ \ge \frac{g_*\lambda}{2}z_3-\frac{\tau^2}{4}Z
+ -\left(\frac{b_*\lambda}4+\frac{b_*^2}{8g_*}\right)z_1.
+\]
+Since $g_*\lambda/2\ge.565\tau$ and
+$.06^2/8+.075\cdot.06/4+.075^2/(8\cdot1.29)<.0022$,
+the three rows have horizontal coefficients
+\[
+ (X_0-.0022,\ t_\tau,\ t_\tau/2+H_e+.565\tau),
+ \qquad t_\tau=t_0-\tau^2/4 .
+\]
+For $Z=0$ all gaps vanish. Each new row uses the unaveraged
+anchor support rule, since $q+2ht+\Phi\le1-r$.
+
+\paragraph{Distance check.}
+Use Section~\ref{sec:engine} on $[-1,1]^4$, valid since
+$3z_j^2/4\le q\le u$ and $t^2\le q$. Each positive level
+in \grp{bridge} inherits the existing half-spaces of level zero
+at its position and is refined separately.
+Truncation on scale $10^9$ in \grp{oriented} only orders
+candidate cuts. Selecting a subset of valid cuts in
+\grp{bridge} can only enlarge the outer approximation.
+The group maxima of the squared-distance bounds in
+\grp{directed.py} have denominator $2^{56}$ and numerators
+\[
+\begin{array}{lrr}
+\toprule
+\text{Group}&\text{Records}&\text{Numerator}\\
+\midrule
+\grp{tail}&52&72057575406806316\\
+\grp{oriented}&62&72057593513159760\\
+\grp{bridge}&258&72057592181853648\\
+\bottomrule
+\end{array}
+\]
+Each numerator is less than $72057594037927936$. This bounds the
+diameter supremum strictly below one in each part, proving
+Proposition~\ref{directed:prop}.
+
+\section{Reproducing the certificate}
+
+In the directory containing the four papers run all three commands
+\begin{center}
+\texttt{python -I -B extension.py --workers 2}\\
+\texttt{python -I -B advance.py --workers 2}\\
+\texttt{python -I -B final.py --workers 2}
+\end{center}
+with Python 3.10 or later, assertions enabled, Rust 1.75 or later
+and a system linker. Each program compiles \grp{threshold.rs}
+with overflow checks, reuses \grp{threshold.py},
+\grp{threshold.json} and \grp{verify_four.py}, and needs no
+third-party Python packages. The new files \grp{poles.py},
+\grp{flanks.py} and \grp{middle.py} read the like-named JSON
+tables. The five groups contain respectively 25, 5, 35, 69
+and 440 records. The second driver adds \grp{marked.py},
+\grp{layers.py} and \grp{strip.py} with like-named JSON tables
+for groups of 34, 72, 14, 24 and 289 records.
+The last driver runs \grp{directed.py}. It uses
+\grp{matching_data.py} to read \grp{tail.json},
+\grp{oriented.json} and \grp{bridge.json}, with 52, 62
+and 258 records, respectively. All 1,379 records are checked
+using integer and rational arithmetic.
+The functions \grp{root} and \grp{upper} in
+\grp{threshold.py} bound square roots outwards on the $10^{-12}$
+grid. The polynomial estimates use \grp{belowroot} and
+\grp{aboveroot} on the $2^{-48}$ grid. Every trial coefficient or
+partition parameter supplied as data is justified by the
+inequalities checked with it. No optimisation routine or
+floating-point search forms part of the proof.
+The accompanying guide \grp{EXTENSION.md} gives individual
+commands and expected outputs. The proofs cited from the three
+companion papers have separate verification instructions.
+
+\section*{Disclosure}
+Siyuan Li organised the research and set the goals and acceptance
+criteria. OpenAI Codex with GPT models developed the proofs,
+wrote the manuscript and verification code, and conducted the
+internal reviews. Google Antigravity with Gemini 4 Neon assisted
+in comparing the previously published verification routines.
+There has been no independent human verification. We make no
+priority claim.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{band}
+S.~Li, \emph{Four anchors and five-part Borsuk partitions at
+large circumradius in four dimensions}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-large-radius/blob/5311a1549e2a4e29e4a75c3b6560793e44a05c5c/main.pdf}{\texttt{main.pdf}}.
+\bibitem{threshold}
+S.~Li, \emph{Complementary pairs and a squared circumradius
+threshold of 0.3625 in four dimensions}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-large-radius/blob/5311a1549e2a4e29e4a75c3b6560793e44a05c5c/threshold.pdf}{\texttt{threshold.pdf}}.
+\bibitem{anchors}
+S.~Li, \emph{Four anchors and two tests for five contacts in
+the Borsuk problem in four dimensions}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-large-radius/blob/5311a1549e2a4e29e4a75c3b6560793e44a05c5c/anchors.pdf}{\texttt{anchors.pdf}}.
+\bibitem{P}
+A.~R.~Pullagurla, \emph{Four-dimensional sets of diameter one
+with squared circumradius between 0.3655 and 0.3665 split into
+five pieces of smaller diameter (computer-assisted)}, 2026,
+\href{https://doi.org/10.5281/zenodo.25596676}{Zenodo 25596676}.
+\bibitem{X}
+C.~Xiang, \emph{Five-part Borsuk partitions in four dimensions at
+small and large circumradius}, 2026,
+\href{https://hexagonmath.org/pdf/2612.02070v1}{Hexagon 2612.02070v1}.
+\bibitem{PW}
+Q.~Peng and P.~Wu, \emph{Five-partitions of sets in four dimensions
+with prescribed circumradius}, version 3.0.0,
+\href{https://doi.org/10.5281/zenodo.24895333}{Zenodo 24895333}.
+\end{thebibliography}
+\end{document}
