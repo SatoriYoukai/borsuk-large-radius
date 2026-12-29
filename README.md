@@ -4,13 +4,43 @@ Siyuan Li
 
 Write $r=R(X)^2/D^2$ for a bounded set $X$ of diameter $D>0$ in
 Euclidean four-space, where $R$ denotes minimum enclosing radius.
-Combining the four papers with the external results cited below
+Combining the five papers with the external results cited below
 gives a partition into at most five nonempty parts of diameter
 strictly less than $D$ under either of the following conditions.
 
-* $r\ge0.362$.
+* $r\ge0.3615$.
 * Four points $B$ can be added without increasing the diameter and
   $R(B)^2\ge0.360D^2$.
+
+## Short edges and perfect matchings in the four-dimensional Borsuk problem
+
+The [fifth paper](corridor.pdf) proves the range
+$0.3615\le r\le0.362$. The case above this interval follows
+from the [fourth paper](extension.pdf). After removing a lightest
+point from a five-point support of the smallest ball, we use the
+six remaining squared distances. Their minimum and the minimum sum
+on a pair of opposite edges can select different edges.
+In the lower part of the new interval we also use a second matching
+to distinguish the four labels. The examples in the fifth paper
+realise every one of the 697 middle records.
+
+The [source](corridor.tex), [verification guide](CORRIDOR.md) and
+[driver](corridor.py) give the proof and the exact tests.
+Run the following in this directory with Python 3.10 or later,
+Rust 1.75 or later and a system linker.
+
+~~~text
+python -I -B corridor.py --workers 2
+~~~
+
+The 23 groups contain 1,230 records. For these records all squared
+distance bounds have denominator $2^{56}$. The separate tests for
+the height transfer and support weights use units of $10^{-8}$.
+Allow roughly one to two hours on a two-worker CPU instance.
+The running time depends on the system and its load.
+See the guide for the individual maxima and how to run parts of the
+calculation. The previous [four-paper version](https://github.com/SatoriYoukai/borsuk-large-radius/tree/83b420511110152f20c71f02374835113fab6fad)
+preserves the preceding release.
 
 ## Two poles and complementary projections for five-part partitions in four dimensions
 
@@ -157,7 +187,7 @@ units of $10^{-8}$. The multiplier values in field 3 are in units of
 $10^{-7}$. The verifier recomputes the coefficients and all distance
 bounds from these inputs.
 
-### Scope and disclosure for all four papers
+### Scope and disclosure for all five papers
 
 The general four-dimensional Borsuk problem remains open in this work.
 
@@ -167,5 +197,7 @@ OpenAI Codex with GPT models developed the proofs, wrote the
 manuscripts and verification code, and conducted the internal reviews.
 For the fourth paper, Google Antigravity with Gemini 4 Neon
 assisted in comparing the previously published verification routines.
+For the fifth paper it helped check the geometric construction of
+the examples.
 There has been no independent human verification. We make no
 priority claim.
