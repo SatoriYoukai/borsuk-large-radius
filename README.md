@@ -2,15 +2,47 @@
 
 Siyuan Li
 
-Write $r=R(X)^2/D^2$ for a bounded set $X$ of diameter $D>0$ in
-Euclidean four-space, where $R$ denotes minimum enclosing radius.
-Combining the five papers with the external results cited below
-gives a partition into at most five nonempty parts of diameter
-strictly less than $D$ under either of the following conditions.
+Let $X$ be a bounded subset of Euclidean four-space with diameter
+$D>0$. Set $r=R(X)^2/D^2$, where $R$ is the **minimum enclosing
+radius**. A partition into at most five nonempty sets of diameter
+strictly less than $D$ exists in both of these ranges.
 
-* $r\ge0.3615$.
-* Four points $B$ can be added without increasing the diameter and
-  $R(B)^2\ge0.360D^2$.
+* **Large radius** $r\ge0.361$. See [Corollary 2](matching.pdf) and its dependencies below.
+* **Small radius** $r\le0.319$. See the [separate proof and certificates](https://github.com/SatoriYoukai/borsuk-small-radius/tree/6aff0ea66bfb275b69cebd1abdd634bc31da6db4) and [paper](https://github.com/SatoriYoukai/borsuk-small-radius/blob/6aff0ea66bfb275b69cebd1abdd634bc31da6db4/chords.pdf).
+
+The radius tests leave **$0.319<r<0.361$**. The four-dimensional
+Borsuk problem remains open.
+
+There is a separate [four-point criterion](anchors.pdf). If four
+points $B$ can be added together without increasing the diameter
+and $R(B)^2\ge0.360D^2$, a strict partition exists. This test uses
+the radius of the four points and the diameter of the original set.
+
+## Joint anchor bounds for five-part Borsuk partitions in four dimensions
+
+The [sixth paper](matching.pdf) covers $0.361\le r\le0.3615$.
+The endpoint $0.3615$ joins the [previous result](corridor.pdf).
+After deleting a lightest contact of the smallest ball, we mark
+two edges of the remaining tetrahedron. These marks allow a
+consistent comparison across changes of coordinate order. Joint
+bounds on the coefficients of one ball constraint give stronger
+linear cuts in the lower part of the interval.
+
+Read the [source](matching.tex) and the [verification guide](MATCHING.md).
+The [new driver](matching.py) checks 23 groups with 1,467 records.
+The first command below checks coverage, height transfer and the
+support weight test. The second also checks the new diameter bounds.
+Use Python 3.10 or later, Rust 1.75 or later and a system linker.
+
+~~~text
+python -I -B matching.py coverage
+python -I -B matching.py all --workers 2
+~~~
+
+The earlier certificates have their own drivers. To check the
+full result, follow the dependency instructions in the guide and
+the instructions below for the earlier papers. The [five-paper version](https://github.com/SatoriYoukai/borsuk-large-radius/tree/58859031c5bd683d1c4ac300d26ec8a304c83475)
+preserves the previous release.
 
 ## Short edges and perfect matchings in the four-dimensional Borsuk problem
 
@@ -187,7 +219,7 @@ units of $10^{-8}$. The multiplier values in field 3 are in units of
 $10^{-7}$. The verifier recomputes the coefficients and all distance
 bounds from these inputs.
 
-### Scope and disclosure for all five papers
+### Scope and disclosure for all six papers
 
 The general four-dimensional Borsuk problem remains open in this work.
 
@@ -199,5 +231,8 @@ For the fourth paper, Google Antigravity with Gemini 4 Neon
 assisted in comparing the previously published verification routines.
 For the fifth paper it helped check the geometric construction of
 the examples.
+For the sixth paper it contributed preliminary tests of alternative
+frames, poles and height bounds and gave feedback on navigation.
+The proof does not rely on the outcomes of these exploratory tests.
 There has been no independent human verification. We make no
 priority claim.
